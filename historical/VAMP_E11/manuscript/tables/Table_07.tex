@@ -1,0 +1,18 @@
+\begin{table}
+\caption{Controlled cross-domain LLM evaluation}
+\label{tab:vamp_7}
+\begin{tabular}{lrrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & stale & checks & loss \\
+\midrule
+AlwaysVerify & 196 & 61 & 31 & 14 & 288 & 991 \\
+Gated & 173 & 99 & 16 & 44 & 144 & 1182 \\
+Random & 161 & 94 & 33 & 45 & 144 & 1183 \\
+Dependent & 152 & 93 & 43 & 38 & 144 & 1203 \\
+Independent & 149 & 96 & 43 & 36 & 144 & 1233 \\
+NoMemory & 28 & 66 & 194 & 14 & 0 & 1242 \\
+Reuse & 112 & 127 & 49 & 70 & 0 & 1417 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Aggregated across models and domains; controlled fictional episodes.
+\end{table}

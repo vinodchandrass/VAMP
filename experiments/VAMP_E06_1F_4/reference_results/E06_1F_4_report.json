@@ -1,0 +1,53 @@
+{
+  "status": "DEVELOPMENT_VALIDATION_COMPLETE",
+  "held_out_generated": 0,
+  "new_llm_calls": 0,
+  "selected": {
+    "ttl": {
+      "config": [
+        7,
+        2
+      ],
+      "label": "ttl_7_2",
+      "mean_loss": 87.33333333333333
+    },
+    "immediate": {
+      "config": [
+        0,
+        1.5
+      ],
+      "label": "immediate_0_1.5",
+      "mean_loss": 86.1
+    },
+    "sequential": {
+      "config": [
+        2,
+        1.5
+      ],
+      "label": "sequential_2_1.5",
+      "mean_loss": 88.9
+    }
+  },
+  "validation_descriptive_gaps": [
+    {
+      "mode": "hidden",
+      "mean_delta": 4.566666666666666,
+      "sd_delta": 23.43249046079828,
+      "wins": 10,
+      "ties": 1,
+      "losses": 19
+    },
+    {
+      "mode": "signal",
+      "mean_delta": -1.4333333333333333,
+      "sd_delta": 22.547548736458882,
+      "wins": 14,
+      "ties": 1,
+      "losses": 15
+    }
+  ],
+  "total_runs": 1260,
+  "calibration_rows": 2880,
+  "elapsed_seconds": 9.89067515700026,
+  "note": "Validation-selected performances are optimistic; not independent test evidence."
+}

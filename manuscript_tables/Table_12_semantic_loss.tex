@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{E07 loss decomposition from 2,304 task judgments and 48 trajectories per policy. Positive differences indicate greater VAMP loss. The final row is a fixed-history post-hoc diagnostic, not a new experiment.}
+\label{tab:semantic-loss}
+\begin{tabular}{lrrr}
+\toprule
+Component & TTL & VAMP Immediate & Difference \\
+\midrule
+Verification & 572 & 576 & 4 \\
+Abstention & 2124 & 2286 & 162 \\
+Evidence-consistent stale error & 320 & 240 & $-80$ \\
+Evidence-inconsistent error & 7805 & 8375 & 570 \\
+Malformed response & 0 & 0 & 0 \\
+\midrule
+Total loss & 10821 & 11477 & 656 \\
+Evidence-oracle diagnostic & 3346 & 3502 & 156 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,microtype}\usepackage[hidelinks]{hyperref}\renewcommand{\labelitemi}{$\bullet$}
+\title{VAMP: Supplementary analytical and reproducibility notes}
+\author{Author details to be confirmed}
+\date{Consolidated draft, December 2026}
+\begin{document}\maketitle
+\section{Exact reconciliation of E01.4A}
+The archived source is \path{scripts/E01_4A_complementarity.py} in \path{VAMP_E04_Integration.zip}. Its prior over valid and invalid states is $(0.9,0.1)$, loss rows $(0,100)$ and $(30,30)$, observation kernel $\left(\begin{smallmatrix}.8&.2\\.2&.8\end{smallmatrix}\right)$, and cost per check 1. A positive output indicates invalidity. The E08 illustrative parameterization $(p,L,R)=(.5,48,10)$ was internally consistent but not the archived configuration. The revised manuscript uses the original configuration. This is a symbolic reconciliation from the source; no simulation or LLM experiment is repeated.
+
+\begin{table}[!htbp]\centering
+\caption{Weighted risk terms: original E01.4A parameters.}
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & $P(Y)$ & $P(X=1,Y)$ & Reuse risk & Repair risk \\
+\midrule
+No observations & 1.00 & .100 & 10.0 & 30.0 \\
+One positive & .26 & .080 & 8.0 & 7.8 \\
+One negative & .74 & .020 & 2.0 & 22.2 \\
+Two positives & .10 & .064 & 6.4 & 3.0 \\
+Mixed signs & .32 & .032 & 3.2 & 9.6 \\
+Two negatives & .58 & .004 & .4 & 17.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Summing minima gives $J_0=10$, $J_1=9.8$, $J_2=6.6$. The joint gross value is 3.4, net value 1.4; the single-check net value is $-0.8$. Conditional on the positive first outcome, the second check's marginal gross value is $(7.8-3.0-1.6)/.26=12.307692\ldots$. These establish ordinary and adaptive marginal-return violations for this objective and explain the greedy stopping failure.
+
+\section{Decision threshold, forecast and evidence}
+For $J(p)=\min(pL,R)$, at $p\le R/L$ and $p_1>R/L$, $J(p)-E[J(p_{X_2})]=p(p_1L-R)$. For $p>R/L$ and $p_0<R/L$, the difference is $(1-p)(R-p_0L)$. Substituting the equal-marginal conditional probabilities proves the cost-adjusted threshold in the main text. If neither conditional value crosses the reuse--repair boundary, the gross gain is zero by linearity on a common branch. The threshold relies on a perfect neighboring observation and nonnegative correlation; negative correlation or a noisy proxy requires a new conditional calculation.
+
+For an unchanged finite terminal action set and integrable losses, an observation has zero gross decision value if and only if at least one prior-optimal terminal action also minimizes posterior risk almost surely. To see sufficiency, ignore the observation and use that action; conditional optimality implies the same expected risk as optimal use of evidence. Conversely, take a prior-optimal action. The gross gain is the expectation of its nonnegative posterior excess risk; zero expectation implies zero excess almost surely. Hence information gain alone is insufficient.
+
+\section{Identification under imperfect verification}
+For constant sensitivity $s$, specificity $r$ and exponential hazard $\lambda>0$, starting from confirmed validity and without repair or recurrent validity,
+\[
+q(t)=s-(s+r-1)e^{-\lambda t}.
+\]
+At ages $0,\Delta,2\Delta$, with $\Delta>0$ and $s+r\ne1$, the population ratio
+\[
+x=\frac{q(2\Delta)-q(\Delta)}{q(\Delta)-q(0)}=e^{-\lambda\Delta}\in(0,1)
+\]
+identifies $\lambda=-\log(x)/\Delta$, $r=1-q(0)$, and $s=q(0)+(q(\Delta)-q(0))/(1-x)$. This requires known valid initialization, time-invariant reliability and a constant hazard. It is not a finite-sample guarantee; noisy estimates may fall outside the feasible parameter space. When rates are known, with $n$ independent observations, the untruncated prevalence estimator has variance $q(1-q)/(n(s+r-1)^2)$. Unobserved events and time-varying verifier errors invalidate the simple identification argument. Scarce or selection-biased verifications do not automatically provide identification, and multiple checks sharing a source need not be independent. The evaluated gate does not estimate coverage-guaranteed uncertainty sets.
+
+\section{Implementation and experiment crosswalk}
+\begin{table}[!htbp]\centering\small
+\caption{Different policy mechanisms must not be conflated.}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}
+\toprule
+Label and source & Mechanism & Scope limitation \\
+\midrule
+VAMP-D, AD, BMA (E02) & Fixed or adaptive dependency hypotheses, posterior model weights in forecast and policy studies & Test-specific model families, not a learned semantic graph \\
+VAMP-EG (E02.3C; E04.3R) & Evidence/predictive gate and independent fallback; E04.3R uses log evidence-ratio threshold 2 and weighted dependence above .25 & Not total-variation-certified; E04.3R outcomes match independent \\
+Dependent (E05.1C) & Fixed .5 common-shock mixture with prior .25; checks allocated at the given package budget & Matched candidate options; cached label oracle, not real-time cost \\
+Gated (E05.2) & Fixed .5 mixture with prior .35; suppress historical cue when checked invalid & Prompt gate, not a dependency-model selector \\
+VAMP (E05.3) & Fixed age hazard .06, .5 group mixture, reservation threshold and checked-cue suppression & Approximate belief; no calibrated graph or learned hazard \\
+NoUpdate, NoReserve (E05.3) & Disable value and confirmation updates, or remove reservation threshold, respectively & NoUpdate changes two state variables; NoReserve is the narrower ablation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+E05.3 increases the unit check threshold for VAMP and NoUpdate by \[\max(0,(T-t)/(2\max(1,B_t))-1),\] where $B_t$ is remaining checks at the decision and $t$ is the zero-based epoch. Selection is greedy over current targets using $\min(w_i p_i,3)$, not exact dynamic programming. For checked items, the stored-memory belief is set to zero while the prompt may contain the pre-check historical value; this is a presentation inconsistency for Independent and Dependent, not a demonstrated causal effect of cue suppression. Comparison against the frozen E05.3 states and archived prompts identified 38 of 144 Independent and 40 of 144 Dependent verification operations with this mismatch. The corresponding loss and accuracy values are left unchanged; the contrast is not an isolated test of dependency inference. The NoUpdate policy never refreshes confirmation age or stored value. Contamination is $\sum_t \sum_i \mathbf{1}\{m_i(t)\ne x_i(t)\}$ after the epoch's updates. A stale choice is the wrong old value, a narrower definition than all wrong answers.
+
+\section{Statistical interpretation and archived measures}
+E05.3 aggregates 108 trajectories. The paired analysis averages each comparator-minus-VAMP loss difference over the two backends at each of six matched scenario seeds. With two-sided exact sign randomization under exchangeability, minimum $p=2/64$ and the first Holm threshold is $0.05/8$. A corrected significant finding is therefore impossible with these tests and this family at the 0.05 level. Report estimated effects rather than infer equivalence. The reported means and p-values were independently recalculated using archived paired losses during the record audit; there was no new inference run, data generation or independent experimental replication.
+
+\begin{table}[!htbp]\centering\small
+\caption{Descriptive effect sizes calculated from existing aggregate losses.}
+\begin{tabular}{lrrr}
+\toprule
+Comparison & Candidate & Comparator & Relative reduction \\
+\midrule
+E01.2 dependent, $\rho=1$ & 27.566 & 39.217 & 29.71\% \\
+E04.3R dependent vs AlwaysVerify & 52 & 66 & 21.21\% \\
+E05.1C dependent vs Independent & 294 & 323 & 8.98\% \\
+E05.2 Gated vs Independent & 1182 & 1233 & 4.14\% \\
+E05.3 VAMP vs Independent & 2293 & 2380 & 3.66\% \\
+E05.3 VAMP vs TTL & 2293 & 1922 & $-19.30$\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+Relative reduction is $(L_C-L_V)/L_C$; negative values indicate worse loss. E04.3R eligibility differs, and AlwaysVerify checks more; E05.2 Gated and Independent differ in both dependence and presentation. E05.3 models are not independent environmental replicates. Losses in different experiments cannot be pooled.
+
+\section{Reproducibility inventory}
+The E11 source bundle includes scripts, historical change evidence, the E10 audit, nine empirical tables, seven approximately 600-dpi figures, and a manifest and experiment index. The unchanged \path{VAMP_E07_Evidence.zip} is its companion data archive. The E05.1B build source and patch archive match the frozen protocol hashes, including all eleven commit-linked candidate entries. The E04.1C inventory records full digests for the two local models, but later per-call digest attestation is unavailable.
+The E10 archived-record analysis passed all 44 grouped checks, including reconciliation of nine empirical tables and eight E05.3 paired contrasts; bootstrap interval endpoints were compared with saved results, not independently resampled. The original E01.4A source is preserved, as are unfavorable results. Neither full independent replication nor public repository accession is claimed.
+\end{document}

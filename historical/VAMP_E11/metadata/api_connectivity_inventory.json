@@ -1,0 +1,14 @@
+{
+  "OpenAI": {
+    "status": "FAIL",
+    "error_type": "AuthenticationError"
+  },
+  "Anthropic": {
+    "status": "FAIL",
+    "error_type": "AuthenticationError"
+  },
+  "Gemini": {
+    "status": "FAIL",
+    "error_type": "ClientError"
+  }
+}

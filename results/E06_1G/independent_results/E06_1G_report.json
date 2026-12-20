@@ -1,0 +1,34 @@
+{
+  "status": "INDEPENDENT_REGISTRY_COMPLETE",
+  "independent_scenarios": 180,
+  "paired_conditions": [
+    "hidden",
+    "signal"
+  ],
+  "trajectory_runs": 3600,
+  "task_outcomes": 172800,
+  "common_history_rows": 17280,
+  "new_llm_calls": 0,
+  "budget_integrity": "PASS",
+  "primary": {
+    "policy": "VAMP_Immediate",
+    "comparator": "TTL",
+    "mode": "paired_average",
+    "n": 180,
+    "policy_loss": 87.375,
+    "comparator_loss": 89.46111111111111,
+    "delta": -2.0861111111111112,
+    "ci_lower": -4.502847222222223,
+    "ci_upper": 0.2861111111111111,
+    "relative_reduction": 2.3318636278954203,
+    "sd_delta": 16.96618643062602,
+    "paired_dz": -0.12295698385969803,
+    "wins": 96,
+    "ties": 1,
+    "losses": 83
+  },
+  "interpretation": "Uncertain direction; no superiority or equivalence conclusion.",
+  "secondary": "Descriptive unadjusted intervals; no multiplicity-controlled claims.",
+  "frozen_sha256": "e77cdb13c89daacabfd7f786f6918cfe77e878f2b3b1b8ac9f73aabbcdf5ea08",
+  "elapsed_seconds": 59.940824099991005
+}

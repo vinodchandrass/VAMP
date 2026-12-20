@@ -1,0 +1,496 @@
+{
+  "protocol": "E06.1G-REGISTRY-V1",
+  "analysis": "paired scenario-average loss, stratified percentile bootstrap",
+  "test_n": 180,
+  "test_namespace": 81750329,
+  "bootstrap_n": 20000,
+  "bootstrap_namespace": 81750330,
+  "selected": {
+    "ttl": {
+      "config": [
+        7,
+        2
+      ],
+      "mean_loss": 87.33333333333333
+    },
+    "immediate": {
+      "config": [
+        0,
+        1.5
+      ],
+      "mean_loss": 86.35
+    },
+    "sequential": {
+      "config": [
+        2,
+        1.5
+      ],
+      "mean_loss": 88.9
+    }
+  },
+  "policies": [
+    {
+      "name": "TTL",
+      "family": "ttl",
+      "config": [
+        7,
+        2
+      ],
+      "independent": false
+    },
+    {
+      "name": "VAMP_Immediate",
+      "family": "immediate",
+      "config": [
+        0,
+        1.5
+      ],
+      "independent": false
+    },
+    {
+      "name": "VAMP_Sequential",
+      "family": "sequential",
+      "config": [
+        2,
+        1.5
+      ],
+      "independent": false
+    },
+    {
+      "name": "Immediate_NoReservation",
+      "family": "immediate",
+      "config": [
+        0,
+        0.0
+      ],
+      "independent": false
+    },
+    {
+      "name": "Immediate_NoSharedShock",
+      "family": "immediate",
+      "config": [
+        0,
+        1.5
+      ],
+      "independent": true
+    },
+    {
+      "name": "Sequential_NoReservation",
+      "family": "sequential",
+      "config": [
+        2,
+        0.0
+      ],
+      "independent": false
+    },
+    {
+      "name": "Sequential_NoSharedShock",
+      "family": "sequential",
+      "config": [
+        2,
+        1.5
+      ],
+      "independent": true
+    },
+    {
+      "name": "NoVerifyControlled",
+      "family": "reuse",
+      "config": [],
+      "independent": false
+    },
+    {
+      "name": "RandomSpread",
+      "family": "random_spread",
+      "config": [],
+      "independent": false
+    },
+    {
+      "name": "AlwaysVerify",
+      "family": "always",
+      "config": [],
+      "independent": false
+    }
+  ],
+  "fit": {
+    "fit_contract": "supervised simulator development local-event/shock labels; not deployment calibration",
+    "hypotheses": [
+      [
+        [
+          {
+            "event": "default",
+            "local": [
+              0.019680363474047717,
+              0.036090971677702796,
+              0.06441051467463499
+            ],
+            "shared": 0.06495256144574829
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.019680363474047717,
+              0.036090971677702796,
+              0.06441051467463499
+            ],
+            "shared": 0.01635279098715913
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.019680363474047717,
+              0.036090971677702796,
+              0.06441051467463499
+            ],
+            "shared": 0.24171619854208995
+          }
+        ],
+        [
+          {
+            "event": "default",
+            "local": [
+              0.021392635216446312,
+              0.045222936140278384,
+              0.06517115180433693
+            ],
+            "shared": 0.05910247830910194
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.021392635216446312,
+              0.045222936140278384,
+              0.06517115180433693
+            ],
+            "shared": 0.01642006880656396
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.021392635216446312,
+              0.045222936140278384,
+              0.06517115180433693
+            ],
+            "shared": 0.24541241352564047
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "event": "default",
+            "local": [
+              0.026293008338445834,
+              0.041811549400284316,
+              0.0718972140032999
+            ],
+            "shared": 0.06313836111406237
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.026293008338445834,
+              0.041811549400284316,
+              0.0718972140032999
+            ],
+            "shared": 0.017383897493057725
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.026293008338445834,
+              0.041811549400284316,
+              0.0718972140032999
+            ],
+            "shared": 0.2509966345452939
+          }
+        ],
+        [
+          {
+            "event": "default",
+            "local": [
+              0.02012300770004653,
+              0.03491185341406197,
+              0.06795272045220176
+            ],
+            "shared": 0.057046035229140424
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.02012300770004653,
+              0.03491185341406197,
+              0.06795272045220176
+            ],
+            "shared": 0.017858170952066602
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.02012300770004653,
+              0.03491185341406197,
+              0.06795272045220176
+            ],
+            "shared": 0.20513500681642552
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "event": "default",
+            "local": [
+              0.029809707650097474,
+              0.036505939268736146,
+              0.0726468240058271
+            ],
+            "shared": 0.06456023437271528
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.029809707650097474,
+              0.036505939268736146,
+              0.0726468240058271
+            ],
+            "shared": 0.011522124630799501
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.029809707650097474,
+              0.036505939268736146,
+              0.0726468240058271
+            ],
+            "shared": 0.27048083269256723
+          }
+        ],
+        [
+          {
+            "event": "default",
+            "local": [
+              0.019451747702664984,
+              0.04072554218865036,
+              0.06345617588562484
+            ],
+            "shared": 0.06686014728096548
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.019451747702664984,
+              0.04072554218865036,
+              0.06345617588562484
+            ],
+            "shared": 0.023294969463345944
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.019451747702664984,
+              0.04072554218865036,
+              0.06345617588562484
+            ],
+            "shared": 0.2519374281777227
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "event": "default",
+            "local": [
+              0.024983149641438447,
+              0.043889703167556936,
+              0.07638627099304311
+            ],
+            "shared": 0.0624250505114677
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.024983149641438447,
+              0.043889703167556936,
+              0.07638627099304311
+            ],
+            "shared": 0.01738829349585372
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.024983149641438447,
+              0.043889703167556936,
+              0.07638627099304311
+            ],
+            "shared": 0.22477238584787698
+          }
+        ],
+        [
+          {
+            "event": "default",
+            "local": [
+              0.02312553804094331,
+              0.035959620681933806,
+              0.06345543885478423
+            ],
+            "shared": 0.07806897004445648
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.02312553804094331,
+              0.035959620681933806,
+              0.06345543885478423
+            ],
+            "shared": 0.025847865997392652
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.02312553804094331,
+              0.035959620681933806,
+              0.06345543885478423
+            ],
+            "shared": 0.2952300615130465
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "event": "default",
+            "local": [
+              0.0298846704921985,
+              0.04047651035708195,
+              0.07923010452648228
+            ],
+            "shared": 0.06023554555811657
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.0298846704921985,
+              0.04047651035708195,
+              0.07923010452648228
+            ],
+            "shared": 0.006524050055616434
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.0298846704921985,
+              0.04047651035708195,
+              0.07923010452648228
+            ],
+            "shared": 0.24535379175145905
+          }
+        ],
+        [
+          {
+            "event": "default",
+            "local": [
+              0.01955488892552323,
+              0.031204506366683933,
+              0.06610171843523462
+            ],
+            "shared": 0.06413850747057212
+          },
+          {
+            "event": "quiet",
+            "local": [
+              0.01955488892552323,
+              0.031204506366683933,
+              0.06610171843523462
+            ],
+            "shared": 0.020267077690748696
+          },
+          {
+            "event": "alert",
+            "local": [
+              0.01955488892552323,
+              0.031204506366683933,
+              0.06610171843523462
+            ],
+            "shared": 0.24636601375657344
+          }
+        ]
+      ]
+    ],
+    "prior_weights": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "expected_targets_by_item_cost": [
+      [
+        0.10277777777777777,
+        0.11597222222222223,
+        0.10902777777777778
+      ],
+      [
+        0.10347222222222222,
+        0.10347222222222222,
+        0.12083333333333333
+      ],
+      [
+        0.11041666666666666,
+        0.10833333333333334,
+        0.11944444444444445
+      ],
+      [
+        0.11180555555555556,
+        0.10902777777777778,
+        0.10555555555555556
+      ],
+      [
+        0.10555555555555556,
+        0.12013888888888889,
+        0.11736111111111111
+      ],
+      [
+        0.10902777777777778,
+        0.11666666666666667,
+        0.1111111111111111
+      ]
+    ],
+    "source_sha256": {
+      "V5\\scripts\\E06_1F_4_development.py": "b3d34f196f20f97507a74515af3ef1fe988cf825ba6160c368d52ab31422646c",
+      "V5\\src\\e06_sequential.py": "797a3cb55457b5b65012266c94dd86168001d710705b203813f0121548479d36",
+      "V5\\src\\e06_validity_core.py": "f46c975a12e00013b57bf7c833e3d9ddfbd42401d299286a18a646fe0ce76bf9",
+      "V5\\tests\\test_e06_sequential.py": "dedfbc5e8685bc68b10ea31fe1a46f3bb43d393e5deb9c8dfb9d8e0cae5f3565",
+      "V5\\tests\\test_e06_validity_core.py": "7ac0ad934b70c1f158af600353fa9638978f8504fa470651d319c5b0895268d6"
+    },
+    "seed_namespace": 619043,
+    "partitions": {
+      "development": 60,
+      "validation": 30
+    },
+    "held_out_generated": 0,
+    "numpy": "2.4.6",
+    "python": "3.11.18"
+  },
+  "source_hashes": {
+    "E06_1G_protocol.md": "07a1932c430e02efa8e1da544500e7402b7cc7e93d4589091c32b69f5383dd41",
+    "expected_development_sha256.json": "ed14d0e1f59c341679e49a2fce9ed07d01c0f037de6cd26174951df5adb1443c",
+    "V5/scripts/E06_1G_confirm.py": "95d1513f50bc4773e8f6ecbdb3d783cf53ed2b23d698f9e3d28cdb2c5a52b57f",
+    "V5/src/e06_sequential.py": "77d15a8c3333d909414269dba4a89daa3fe3d67648c279eb0e09113d540d0e13",
+    "V5/src/e06_validity_core.py": "f46c975a12e00013b57bf7c833e3d9ddfbd42401d299286a18a646fe0ce76bf9",
+    "V5/tests/test_e06_confirm.py": "30f1b894cb94f3d79c8297369db2d76a41b1840551d842449e133627d228c208",
+    "V5/tests/test_e06_sequential.py": "dedfbc5e8685bc68b10ea31fe1a46f3bb43d393e5deb9c8dfb9d8e0cae5f3565",
+    "V5/tests/test_e06_validity_core.py": "7ac0ad934b70c1f158af600353fa9638978f8504fa470651d319c5b0895268d6"
+  },
+  "runtime": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "development_evidence": {
+    "fit_manifest.json": "171f05511610188c031a986d50603510bc26956e851ba74bc1af20f6e295ac60",
+    "E06_1F_4_report.json": "d637e864665aa2657046312b346dfb06be9dc3ef97562e38102b41eb886f3e28",
+    "validation_selected_runs.csv": "b9f191a6dc5462eca81def230e6d97d535940fcbe724e4094e88162788a47b31",
+    "validation_grid.csv": "4a51c07fd00b2cf79d261a5748af58f112f3fc2e276e356018e1df375c35804b"
+  },
+  "primary": "VAMP_Immediate minus TTL, averaged over hidden/signal within scenario",
+  "held_out_generated": 0
+}

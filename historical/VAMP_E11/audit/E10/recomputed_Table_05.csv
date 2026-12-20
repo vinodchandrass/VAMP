@@ -1,0 +1,9 @@
+policy,PASS,FAIL,ABSTAIN,checks,loss
+Always_Reuse,13,22,5,0,235
+Always_Verify,40,0,0,40,66
+Independent_VOI,28,11,1,20,147
+No_Memory,25,8,7,0,117
+TTL,28,11,1,20,147
+VAMP_AD,40,0,0,16,52
+VAMP_D,40,0,0,16,52
+VAMP_EG,28,11,1,20,147

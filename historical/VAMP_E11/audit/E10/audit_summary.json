@@ -1,0 +1,12 @@
+{
+  "passed": 44,
+  "failed": 0,
+  "checks": 44,
+  "data_sha256": "aff388d67be535ecd1103849ce6a456480bdde59d261289b54967ac781abd614",
+  "cue_conflicts": {
+    "Independent": 38,
+    "Dependent": 40
+  },
+  "comparison_mismatches": [],
+  "scope": "archived evidence only; no new experiments"
+}

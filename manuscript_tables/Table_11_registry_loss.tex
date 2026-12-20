@@ -1,0 +1,21 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{E06.1G trajectory loss, averaged over paired signal conditions. The primary contrast is denoted by an asterisk. AlwaysVerify is a 48-check reference, not a matched-budget policy.}
+\label{tab:registry-loss}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Hidden & Signal & Paired mean \\
+\midrule
+TTL* & 91.706 & 87.217 & 89.461 \\
+VAMP Immediate* & 88.878 & 85.872 & 87.375 \\
+VAMP Sequential & 93.650 & 86.494 & 90.072 \\
+Immediate without reservation & 101.300 & 95.094 & 98.197 \\
+Immediate without shared shocks & 94.139 & 89.894 & 92.017 \\
+Sequential without reservation & 108.050 & 101.056 & 104.553 \\
+Sequential without shared shocks & 95.406 & 90.778 & 93.092 \\
+NoVerifyControlled & 130.394 & 129.161 & 129.778 \\
+RandomSpread & 100.517 & 97.178 & 98.847 \\
+AlwaysVerify (unmatched) & 48.000 & 48.000 & 48.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

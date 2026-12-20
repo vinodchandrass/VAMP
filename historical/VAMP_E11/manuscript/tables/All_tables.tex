@@ -1,0 +1,180 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[margin=20mm]{geometry}
+\begin{document}
+\begin{table}
+\caption{Dependency-conditioned decision loss}
+\label{tab:vamp_1}
+\begin{tabular}{rrrrr}
+\toprule
+Correlation & Independent & Dependent & Misspecified & Reduction (\%) \\
+\midrule
+0.000 & 39.217 & 39.217 & 52.547 & 0.000 \\
+0.250 & 39.217 & 38.673 & 42.679 & 1.387 \\
+0.500 & 39.217 & 36.830 & 36.830 & 6.087 \\
+0.750 & 39.217 & 33.163 & 36.383 & 15.437 \\
+1.000 & 39.217 & 27.566 & 39.217 & 29.710 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Mean losses across 1000 trials per correlation condition.
+\end{table}
+
+\begin{table}
+\caption{Verification complementarity}
+\label{tab:vamp_2}
+\begin{tabular}{rrrrr}
+\toprule
+Correlation & Ord. violations & Ord. tests & Adapt. violations & Adapt. tests \\
+\midrule
+0.000 & 0 & 48000 & 0 & 84000 \\
+0.250 & 15174 & 48000 & 31650 & 84000 \\
+0.500 & 9778 & 48000 & 28123 & 84000 \\
+0.750 & 8088 & 48000 & 28192 & 84000 \\
+1.000 & 10798 & 48000 & 29672 & 84000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Comparisons are nested within scenarios, not independent observations.
+\end{table}
+
+\begin{table}
+\caption{Predictive-gate comparison with independent inference}
+\label{tab:vamp_3}
+\begin{tabular}{lrrrr}
+\toprule
+Regime & Budget & Gain & CI lower & CI upper \\
+\midrule
+abrupt & 1 & -0.187 & -0.520 & 0.099 \\
+abrupt & 2 & -0.080 & -0.368 & 0.195 \\
+correlated\_high & 1 & 2.873 & 1.884 & 3.931 \\
+correlated\_high & 2 & 3.057 & 1.973 & 4.191 \\
+correlated\_low & 1 & 0.525 & -0.199 & 1.186 \\
+correlated\_low & 2 & 0.514 & -0.043 & 1.172 \\
+stationary\_high & 1 & -0.024 & -0.262 & 0.211 \\
+stationary\_high & 2 & -0.171 & -0.387 & -0.004 \\
+stationary\_low & 1 & -0.002 & -0.030 & 0.026 \\
+stationary\_low & 2 & 0.003 & -0.044 & 0.061 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Archived paired bootstrap intervals; positive gain favors the gate. Not multiplicity adjusted.
+\end{table}
+
+\begin{table}
+\caption{Historical software replay: mean loss}
+\label{tab:vamp_4}
+\begin{tabular}{lrr}
+\toprule
+Policy & Budget 1 & Budget 2 \\
+\midrule
+Always\_Reuse & 7218.461 & 7218.461 \\
+Always\_Verify & 2036.418 & 1730.209 \\
+Expected\_Loss & 1985.669 & 1704.866 \\
+Independent\_G & 1783.124 & 1675.849 \\
+Informed\_reference & 1620.343 & 1620.343 \\
+TTL & 2751.361 & 2450.237 \\
+VAMP\_AD & 1849.708 & 1733.846 \\
+VAMP\_D & 1883.580 & 1747.372 \\
+VAMP\_EG & 1783.124 & 1675.849 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Equal-weight mean across four repositories. Replay workloads and costs are simulated.
+\end{table}
+
+\begin{table}
+\caption{Executable LLM evaluation on new versions}
+\label{tab:vamp_5}
+\begin{tabular}{lrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & checks & loss \\
+\midrule
+VAMP\_D & 40 & 0 & 0 & 16 & 52 \\
+VAMP\_AD & 40 & 0 & 0 & 16 & 52 \\
+Always\_Verify & 40 & 0 & 0 & 40 & 66 \\
+No\_Memory & 25 & 8 & 7 & 0 & 117 \\
+TTL & 28 & 11 & 1 & 20 & 147 \\
+Independent\_VOI & 28 & 11 & 1 & 20 & 147 \\
+VAMP\_EG & 28 & 11 & 1 & 20 & 147 \\
+Always\_Reuse & 13 & 22 & 5 & 0 & 235 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize New snapshot only; predefined implementation selection.
+\end{table}
+
+\begin{table}
+\caption{Expanded executable software evaluation}
+\label{tab:vamp_6}
+\begin{tabular}{lrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & checks & loss \\
+\midrule
+NoMemory & 66 & 16 & 2 & 0 & 213 \\
+Random & 47 & 19 & 18 & 24 & 280 \\
+Reuse & 44 & 22 & 18 & 0 & 282 \\
+Dependent & 52 & 23 & 9 & 24 & 294 \\
+Independent & 51 & 27 & 6 & 24 & 323 \\
+AlwaysVerify & 44 & 22 & 18 & 84 & 366 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Aggregated across models and budgets; task counts are not independent samples.
+\end{table}
+
+\begin{table}
+\caption{Controlled cross-domain LLM evaluation}
+\label{tab:vamp_7}
+\begin{tabular}{lrrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & stale & checks & loss \\
+\midrule
+AlwaysVerify & 196 & 61 & 31 & 14 & 288 & 991 \\
+Gated & 173 & 99 & 16 & 44 & 144 & 1182 \\
+Random & 161 & 94 & 33 & 45 & 144 & 1183 \\
+Dependent & 152 & 93 & 43 & 38 & 144 & 1203 \\
+Independent & 149 & 96 & 43 & 36 & 144 & 1233 \\
+NoMemory & 28 & 66 & 194 & 14 & 0 & 1242 \\
+Reuse & 112 & 127 & 49 & 70 & 0 & 1417 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Aggregated across models and domains; controlled fictional episodes.
+\end{table}
+
+\begin{table}
+\caption{Long-horizon memory maintenance}
+\label{tab:vamp_8}
+\begin{tabular}{lrrrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & stale & checks & loss & contamination \\
+\midrule
+AlwaysVerify & 547 & 12 & 17 & 6 & 576 & 757 & 280 \\
+TTL & 379 & 151 & 46 & 129 & 144 & 1922 & 560 \\
+VAMP & 313 & 170 & 93 & 157 & 144 & 2293 & 668 \\
+Dependent & 298 & 172 & 106 & 160 & 144 & 2367 & 706 \\
+Independent & 298 & 176 & 102 & 166 & 144 & 2380 & 714 \\
+NoReserve & 288 & 173 & 115 & 160 & 144 & 2414 & 706 \\
+NoUpdate & 239 & 225 & 112 & 215 & 144 & 3010 & 1026 \\
+Random & 262 & 257 & 57 & 242 & 144 & 3220 & 892 \\
+Reuse & 206 & 284 & 86 & 273 & 0 & 3568 & 1026 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Aggregated across two models and six environmental replications. AlwaysVerify uses four times the VAMP checks.
+\end{table}
+
+\begin{table}
+\caption{Paired long-horizon comparisons}
+\label{tab:vamp_9}
+\begin{tabular}{lrrr}
+\toprule
+Comparator & Mean gain & Exact p & Holm p \\
+\midrule
+AlwaysVerify & -128.000 & 0.031 & 0.250 \\
+Dependent & 6.167 & 0.625 & 1.000 \\
+Independent & 7.250 & 0.594 & 1.000 \\
+NoReserve & 10.083 & 0.594 & 1.000 \\
+NoUpdate & 59.750 & 0.031 & 0.250 \\
+Random & 77.250 & 0.031 & 0.250 \\
+Reuse & 106.250 & 0.031 & 0.250 \\
+TTL & -30.917 & 0.312 & 1.000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Exact two-sided sign-flip tests on six environmental replications, averaging models within replication; assumes sign exchangeability. Holm adjustment across eight comparisons.
+\end{table}
+
+\end{document}

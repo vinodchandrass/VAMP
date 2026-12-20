@@ -1,0 +1,20 @@
+\begin{table}
+\caption{Long-horizon memory maintenance}
+\label{tab:vamp_8}
+\begin{tabular}{lrrrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & stale & checks & loss & contamination \\
+\midrule
+AlwaysVerify & 547 & 12 & 17 & 6 & 576 & 757 & 280 \\
+TTL & 379 & 151 & 46 & 129 & 144 & 1922 & 560 \\
+VAMP & 313 & 170 & 93 & 157 & 144 & 2293 & 668 \\
+Dependent & 298 & 172 & 106 & 160 & 144 & 2367 & 706 \\
+Independent & 298 & 176 & 102 & 166 & 144 & 2380 & 714 \\
+NoReserve & 288 & 173 & 115 & 160 & 144 & 2414 & 706 \\
+NoUpdate & 239 & 225 & 112 & 215 & 144 & 3010 & 1026 \\
+Random & 262 & 257 & 57 & 242 & 144 & 3220 & 892 \\
+Reuse & 206 & 284 & 86 & 273 & 0 & 3568 & 1026 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Aggregated across two models and six environmental replications. AlwaysVerify uses four times the VAMP checks.
+\end{table}

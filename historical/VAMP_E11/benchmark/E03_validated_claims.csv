@@ -1,0 +1,49 @@
+﻿repository,claim,old_version,new_version,old_status,new_status,label,new_error,old_warnings,new_warnings
+pandas,series_append,1.5.3,2.2.3,VALID,EXCEPTION,INVALIDATED,'Series' object has no attribute 'append',The series.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.,
+pandas,dataframe_append,1.5.3,2.2.3,VALID,EXCEPTION,INVALIDATED,'DataFrame' object has no attribute 'append',The frame.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.,
+pandas,series_iteritems,1.5.3,2.2.3,VALID,EXCEPTION,INVALIDATED,'Series' object has no attribute 'iteritems',iteritems is deprecated and will be removed in a future version. Use .items instead.,
+pandas,dataframe_iteritems,1.5.3,2.2.3,VALID,EXCEPTION,INVALIDATED,'DataFrame' object has no attribute 'iteritems',iteritems is deprecated and will be removed in a future version. Use .items instead.,
+pandas,dataframe_lookup,1.5.3,2.2.3,VALID,EXCEPTION,INVALIDATED,'DataFrame' object has no attribute 'lookup',The 'lookup' method is deprecated and will be removed in a future version. You can use DataFrame.melt and DataFrame.loc as a substitute.,
+pandas,concat_control,1.5.3,2.2.3,VALID,VALID,RETAINED_EXECUTABLE,,,
+pandas,groupby_control,1.5.3,2.2.3,VALID,VALID,RETAINED_EXECUTABLE,,,
+pandas,merge_control,1.5.3,2.2.3,VALID,VALID,RETAINED_EXECUTABLE,,,
+sklearn,kmeans_full,1.1.3,1.5.2,VALID,EXCEPTION,INVALIDATED,"The 'algorithm' parameter of KMeans must be a str among {'elkan', 'lloyd'}. Got 'full' instead.","algorithm='full' is deprecated, it will be removed in 1.3. Using 'lloyd' instead.",
+sklearn,kmeans_auto,1.1.3,1.5.2,VALID,EXCEPTION,INVALIDATED,"The 'algorithm' parameter of KMeans must be a str among {'elkan', 'lloyd'}. Got 'auto' instead.","algorithm='auto' is deprecated, it will be removed in 1.3. Using 'lloyd' instead.",
+sklearn,adaboost_base_estimator,1.1.3,1.5.2,VALID,EXCEPTION,INVALIDATED,AdaBoostClassifier.__init__() got an unexpected keyword argument 'base_estimator',,
+sklearn,bagging_base_estimator,1.1.3,1.5.2,VALID,EXCEPTION,INVALIDATED,BaggingClassifier.__init__() got an unexpected keyword argument 'base_estimator',,
+sklearn,onehot_sparse,1.1.3,1.5.2,VALID,EXCEPTION,INVALIDATED,OneHotEncoder.__init__() got an unexpected keyword argument 'sparse',,
+sklearn,linear_normalize,1.1.3,1.5.2,VALID,EXCEPTION,INVALIDATED,LinearRegression.__init__() got an unexpected keyword argument 'normalize',"'normalize' was deprecated in version 1.0 and will be removed in 1.2.
+If you wish to scale the data, use Pipeline with a StandardScaler in a preprocessing stage. To reproduce the previous behavior:
+
+from sklearn.pipeline import make_pipeline
+
+model = make_pipeline(StandardScaler(with_mean=False), LinearRegression())
+
+If you wish to pass a sample_weight parameter, you need to pass it as a fit parameter to each step of the pipeline as follows:
+
+kwargs = {s[0] + '__sample_weight': sample_weight for s in model.steps}
+model.fit(X, y, **kwargs)
+
+",
+sklearn,kmeans_control,1.1.3,1.5.2,VALID,VALID,RETAINED_EXECUTABLE,,,
+sklearn,tree_control,1.1.3,1.5.2,VALID,VALID,RETAINED_EXECUTABLE,,,
+sklearn,forest_control,1.1.3,1.5.2,VALID,VALID,RETAINED_EXECUTABLE,,,
+pydantic,parse_obj,1.10.15,2.10.6,VALID,VALID,RETAINED_EXECUTABLE,,,The `parse_obj` method is deprecated; use `model_validate` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+pydantic,dict_method,1.10.15,2.10.6,VALID,VALID,RETAINED_EXECUTABLE,,,The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+pydantic,field_const,1.10.15,2.10.6,VALID,EXCEPTION,INVALIDATED,"`const` is removed, use `Literal` instead
+
+For further information visit https://errors.pydantic.dev/2.10/u/removed-kwargs",,
+pydantic,field_regex,1.10.15,2.10.6,VALID,EXCEPTION,INVALIDATED,"`regex` is removed. use `pattern` instead
+
+For further information visit https://errors.pydantic.dev/2.10/u/removed-kwargs",,
+pydantic,model_creation_control,1.10.15,2.10.6,VALID,VALID,RETAINED_EXECUTABLE,,,
+pydantic,type_conversion_control,1.10.15,2.10.6,VALID,VALID,RETAINED_EXECUTABLE,,,
+pydantic,schema_control,1.10.15,2.10.6,VALID,VALID,RETAINED_EXECUTABLE,,,The `schema` method is deprecated; use `model_json_schema` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+numpy,msort,1.26.4,2.2.6,VALID,INVALID,INVALIDATED,module 'numpy' has no attribute 'msort',,
+numpy,float_alias,1.26.4,2.2.6,VALID,INVALID,INVALIDATED,`np.float_` was removed in the NumPy 2.0 release. Use `np.float64` instead.,,
+numpy,complex_alias,1.26.4,2.2.6,VALID,INVALID,INVALIDATED,`np.complex_` was removed in the NumPy 2.0 release. Use `np.complex128` instead.,,
+numpy,string_alias,1.26.4,2.2.6,VALID,INVALID,INVALIDATED,`np.string_` was removed in the NumPy 2.0 release. Use `np.bytes_` instead.,,
+numpy,sort_control,1.26.4,2.2.6,VALID,VALID,RETAINED_EXECUTABLE,,,
+numpy,mean_control,1.26.4,2.2.6,VALID,VALID,RETAINED_EXECUTABLE,,,
+numpy,sum_control,1.26.4,2.2.6,VALID,VALID,RETAINED_EXECUTABLE,,,
+numpy,reshape_control,1.26.4,2.2.6,VALID,VALID,RETAINED_EXECUTABLE,,,

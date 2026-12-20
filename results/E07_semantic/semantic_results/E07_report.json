@@ -1,0 +1,25 @@
+{
+  "status": "E07_SEMANTIC_COMPLETE",
+  "scenarios": 12,
+  "trajectories": 96,
+  "task_outcomes": 4608,
+  "logical_calls": 2006,
+  "unique_completed_calls": 996,
+  "physical_prompt_tokens": 192985,
+  "physical_generated_tokens": 32421,
+  "physical_completed_call_seconds": 5036.889634799445,
+  "budget_integrity": "PASS",
+  "paired_semantic_loss": {
+    "n": 12,
+    "delta": 13.666666666666666,
+    "ci_lower": 2.75,
+    "ci_upper": 24.479687499999955,
+    "wins": 4,
+    "ties": 0,
+    "losses": 8,
+    "qualification": "Exploratory paired scenario interval; 12 independent scenarios, not a superiority test."
+  },
+  "frozen_sha256": "adaa8767365f1cabf1cce36df52cede9bdaa831a428c0ced459015191026af66",
+  "plan_sha256": "65a2fbf77b78509061b62517cdf115267ad5dc74cdff95481b4416ea64f04bc8",
+  "qualification": "Controlled fictional semantic tasks with actual local LLM inference; acquisition remains an external frozen controller."
+}

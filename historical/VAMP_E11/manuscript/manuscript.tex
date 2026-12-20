@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,amsthm,tabularx,microtype,placeins}\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\fig}[2]{\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth]{figures/Figure_#1.png}\caption{#2}\label{fig:#1}\end{figure}}
+\title{Validity-Aware Memory and Revalidation Policy for Long-Horizon Autonomous LLM Agents (VAMP)}
+\author{Author details to be confirmed}
+\date{Research manuscript -- consolidated draft, December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Persistent memory enables language-model agents to reuse knowledge, but environmental change can invalidate records without changing their contents. We formulate revalidation as task-conditioned evidence acquisition under uncertain memory validity, imperfect verification, and finite resources. Within a binary reuse--repair decision model, we derive the exact correlation threshold for beneficial neighboring observations, exhibit verification complementarity that defeats myopic stopping, and characterize conditional decision advantage under model uncertainty and partial identification. We distinguish these analytical results from the evaluated approximations. Controlled simulations, historical software replay, and local language-model evaluations reveal when dependency awareness helps and when it does not. In a matched simulation, correctly specified dependent inference reduced loss by 29.71\% at maximal correlation, whereas misspecification increased loss under independence. Diminishing-return violations occurred in 18.27\% of ordinary and 28.01\% of adaptive nested comparisons. In a controlled 24-epoch persistent-memory benchmark, a VAMP variant reduced aggregate loss by 3.66\% against independent inference but incurred 19.30\% more loss than a matched-budget time-to-live policy; no paired comparison remained significant after multiplicity adjustment. The evidence supports a conditional account of revalidation value, not general superiority of the proposed architecture.
+\end{abstract}
+\noindent\textbf{Keywords:} agent memory; temporal validity; value of information; dependency inference; imperfect verification; resource constraints.
+\section{Introduction}
+Memory reuse is valuable only when the stored information remains suitable for the current task. A previously correct software procedure may become obsolete following an API change; a user preference may be superseded; and a factual constraint may cease to hold. Relevance to a query, availability in memory and correctness at an earlier time do not suffice to establish current validity. Verification can reduce uncertainty, but consumes resources and may itself be unreliable. In addition, a change affecting a shared source can invalidate several records together. For example, the removal of multiple NumPy aliases at a version transition is evidence of a possible common upstream event, not a causal chain among the aliases.
+
+The question addressed here is not how to maximize retrieval recall, nor how to detect every obsolete record, but when additional evidence is worth acquiring for a particular decision. An invalid record can be irrelevant to the present task; an uncertain record can warrant immediate replacement rather than a check; and a check on an off-task record can be useful when it changes beliefs about task-relevant records. The relevant trade-off is decision loss plus maintenance cost under a resource constraint. A richer dependency model is useful only when its incremental decision value justifies its expense and uncertainty.
+
+We investigate three research questions. \textbf{RQ1:} Under which combinations of task impact, verification accuracy, cost and dependence does checking change an optimal decision? \textbf{RQ2:} When do combined observations justify lookahead, and when does uncertain dependence justify fallback to independent inference? \textbf{RQ3:} Do these analytical mechanisms translate into favorable loss and stale-reuse outcomes under drift, retrospective software changes and controlled language-model workloads?
+
+The contributions are (i) exact memory-specific decision thresholds for a restricted two-action model, including the cost-adjusted threshold for observing a related item; (ii) a quantified counterexample to myopic stopping and a characterization of reversal depth; (iii) an explicit distinction between statistical dependence, decision advantage and identifiable uncertainty, with conditional activation certificates; and (iv) an empirical account of both benefits and failures across controlled, historical, and LLM-assisted evaluation. The underlying tools are established decision theory, information acquisition and statistical identification. Our contribution is their specialization to persistent-memory decisions and the delineation of the regimes in which that specialization is useful. We make no claim that all proposed architectural extensions are implemented.
+
+\section{Related work}
+\subsection{Temporal memory and freshness}
+MemGPT manages memory tiers to extend effective context \cite{packer}; Mem0 extracts and consolidates conversation-derived memories \cite{mem0}; Zep maintains temporally structured knowledge in a graph \cite{zep}. These works address aspects of memory availability, updating or temporal representation that a revalidation policy may exploit. They motivate rather than replace the distinction between the probability of validity and the value of obtaining new evidence. In web-cache maintenance, effective page-refresh policies allocate refresh effort to changing content \cite{cho}; age of incorrect information penalizes incorrectness rather than elapsed time alone \cite{aoii}. VAMP shares this freshness-aware perspective but conditions acquisition on the downstream action, its loss and evidence about other records. We do not claim novelty for typed storage, time stamps, temporal graphs, TTL or selective maintenance individually.
+
+\subsection{Decision-theoretic information acquisition}
+Classical value-of-information analysis \cite{howard} defines information value by improvement in optimal expected utility. Informational substitutes and complements \cite{substitutes} characterize when observations exhibit decreasing or increasing marginal value. Adaptive submodularity \cite{golovin} and related noisy active-learning algorithms \cite{ec2} provide greedy guarantees under appropriate objectives and structural assumptions. Decision-region active learning \cite{decisionregion} prioritizes resolving distinctions that affect actions. These results already establish that uncertainty reduction need not be equivalent to decision value. Our binary memory analysis makes the decision boundary, correlation and check cost explicit, and investigates violations of diminishing returns for the particular reuse--repair risk, not for every objective. Baseline fallback under model uncertainty is likewise an established principle: safe policy improvement with baseline bootstrapping \cite{spibb} develops guarantees in a different, batch reinforcement-learning setting. VAMP's sufficient activation inequality is a conditional expected-loss comparison, not a transfer of SPIBB guarantees. Imperfect-test correction \cite{rogan} and latent-class identification \cite{hui} motivate treating verifier reliability and drift parameters as potentially confounded.
+
+\subsection{Directly overlapping agent-memory research}
+Recent agent-memory research overlaps substantially with the proposed problem. BAVAR \cite{adeli} formulates resource-constrained verifier selection, including reliability and expected information value, with lifecycle requirements for persistent memories and skills. Nakayashiki \cite{nakayashiki} shows that inherited constraints may remain unchecked under limited budgets even when provenance is available. STALE \cite{chao} assesses implicit conflicts and their consequences for downstream decisions. PlanFence \cite{chen} checks the recorded inputs of a derived plan before action, distinguishing fresh observations from current derivations. MemFSM and the accompanying ValidMem benchmark \cite{zhou} distinguish lifecycle state from query-dependent visibility, while MemGuard \cite{wang} retains verifier-derived metadata throughout the memory lifecycle. WK-Drift \cite{banerjee} evaluates targeted procedural maintenance across temporal datasets, including event types and propagation depth. Several of these systems have broader empirical coverage than the present controlled LLM prototypes. These works preclude broad claims of first validity-aware memory, first budgeted verification, first lifecycle metadata, or first dependency-scoped repair. Here the focus is the exact relationship among correlation, check cost and decision boundaries, with a conditional treatment of when uncertain dependence should be used and when it should be rejected.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Positioning by research question. The comparison is conceptual, not a claim of comparative performance.}
+\label{tab:positioning}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}XX@{}}
+\toprule
+Research strand & Established focus & Role in VAMP \\
+\midrule
+Memory tiers and temporal graphs \cite{packer,mem0,zep} & Availability, consolidation, time-aware retrieval & Candidate records and provenance; a separate task-conditioned check decision \\
+Freshness policies \cite{cho,aoii} & State currency under refresh constraints & Connects freshness to action-specific costs \\
+Information acquisition \cite{howard,substitutes,golovin,ec2,decisionregion} & Expected utility, complementarities, decision regions & Explicit binary thresholds and memory-specific complementarity \\
+Baseline fallback and identification \cite{spibb,rogan,hui} & Uncertainty-aware decisions and imperfect observations & Conditional relative advantage; unresolved identifiability \\
+Validity-oriented agent memory \cite{adeli,nakayashiki,chao,chen,zhou,wang,banerjee} & Revalidation, stale records, provenance, lifecycle, drift & Overlapping problem; investigates cost-sensitive dependency benefit and failure \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The positioning in Table~\ref{tab:positioning} does not establish uniqueness of the conjunction of mechanisms. A direct benchmark against these contemporary systems and a complete bibliographic overlap audit remain necessary for broader novelty claims.
+\FloatBarrier
+\section{Framework and problem formulation}
+\subsection{Validity and memory state}
+Let $Z_i(t)=1$ denote validity of the particular stored claim in the current context, and $Z_i(t)=0$ invalidity. Write $X_i(t)=1-Z_i(t)$ for the invalidity indicator. The history $\mathcal H_t$ contains confirmations, observations, event records and maintenance actions. The joint posterior $b_t(\mathbf z)=P(\mathbf Z_t=\mathbf z\mid\mathcal H_t)$ represents uncertainty. A proposed typed record is
+\[
+m_i=\langle k_i,v_i,\tau_i,d_i,t_i^w,t_i^c,p_i,D_i,S_i,\ell_i,u_i\rangle,
+\]
+where $k_i,v_i$ are key and content; $\tau_i,d_i$ type and domain; $t_i^w,t_i^c$ write and last gold-confirmed-valid times; $p_i=P(X_i=1\mid\mathcal H_t)$ invalidity probability; $D_i,S_i$ dependency and provenance descriptors; $\ell_i$ lifecycle state; and $u_i$ expected future use. A write is not a confirmation: $t_i^c$ can be missing. The timestamp describes a specific content revision and scope, not a key whose content has since changed.
+
+For a confirmed valid item, absent subsequent repair, with irreversible invalidation until repair, a conditional survival model is
+\begin{equation}
+S_i(t\mid t_i^c)=\exp\left(-\int_{t_i^c}^{t}\lambda_i(u)\,du\right)
+\prod_{e\in E_i(t)}(1-\pi_{ie}).
+\label{eq:survival}
+\end{equation}
+Each shock probability is conditional on survival immediately before that event; the continuous hazard excludes the same discrete shocks. The cumulative hazard may change over time. Equation~\eqref{eq:survival} is a transition model, not the posterior after arbitrary noisy evidence. Recurrent validity of the same content, when appropriate, requires a two-way transition rather than an absorbing model. A possible implementation is
+\[
+\log\lambda_i(u)=\mu_{\tau_i}+\eta_{d_i}+\beta^\top x_i(u),
+\qquad
+\operatorname{logit}\pi_{ie}=\gamma_{\tau_i}+\delta^\top h_{ie}.
+\]
+Here type/domain effects have shared hierarchical priors, and $x_i(u)$ and $h_{ie}$ contain only covariates observed by the decision time (e.g., recorded source changes, event kind and scope). Cold-start estimates integrate parameter uncertainty, with an initial validity prior rather than fabricated confirmation. These are proposed specifications; the experiments do not fit this hierarchical event model.
+
+\subsection{Dependencies and evidence}
+Distinguish structural derivation/requirement edges, conflict/supersession relationships and shared-source events. Only relationships with a justified observation or transition model should propagate probabilistic evidence. A probabilistic dependency describes uncertainty about a relationship; it is not the same as a conditional invalidity probability or a causal mechanism. In a simple controlled group model with equal marginal invalidity $p$, a latent Bernoulli selector of probability $\alpha$ selects a common Bernoulli shock for all group members, otherwise independent Bernoulli invalidities. Each marginal remains $p$, and the pairwise correlation is $\alpha$. Real groups need not admit this model; the dependence structure becomes an uncertain hypothesis rather than a guarantee.
+
+The update order is explicit: propagate the prior through the environmental transition; incorporate timestamped events not already included in that transition; condition the joint belief on evidence; decide and execute maintenance; then update the affected record and revise dependencies. For model index $h$ with weight $w_h$, one possible joint update after verification $v$ is
+\[
+b_h^+(\mathbf z)\propto K_{v,h}(y\mid\mathbf z)b_h^-(\mathbf z),
+\qquad
+w_h^+\propto w_h^-\sum_{\mathbf z}K_{v,h}(y\mid\mathbf z)b_h^-(\mathbf z).
+\]
+Both normalizations must be performed with the same evidence likelihood. Verifier sensitivity and specificity are defined against invalidity (positive means invalid); the kernel may produce an inconclusive result. Repeated correlated evidence must not be multiplied as independent observations. A noisy posterior update is not a gold confirmation. When inference is approximate, posterior calibration and evidence dependence require separate validation.
+
+\fig{01}{Conceptual VAMP V5 architecture: proposed information flow from typed memory and task context through validity estimation, dependency assessment, verification and terminal decision to validated maintenance. The full architecture is not a jointly evaluated implementation.}
+
+\subsection{Decision and resource model}
+For task $q$, terminal actions include reuse, rederivation and abstention. Define
+\[
+J_q(b)=\min_{a\in\mathcal A_q}\sum_{\mathbf z}b(\mathbf z)L_q(a,\mathbf z).
+\]
+A check $v$ returns observation $Y$ with likelihood $K_v$ and loss-equivalent cost $c_v$:
+\begin{equation}
+\Delta_q(v\mid b)=J_q(b)-E_Y[J_q(b^{v,Y})]-c_v.
+\label{eq:voi}
+\end{equation}
+This is standard Bayesian net value of information; no additional heuristic product of uncertainty and importance is required. Task loss may include consequences for future decisions through continuation value. Any explicit cascade penalty should measure additional downstream damage not already counted in that continuation or in immediate task loss. Repair is a terminal action with its own cost and possible failure; the analytical binary model below assumes perfect repair. Archive, consolidate, supersede and conflict resolution are lifecycle operations, not interchangeable terminal answers to the current question. Validated replacement retains the historical record while making stale content ineligible for current reuse; inconclusive evidence should not establish validity. Provenance and time-indexed scope are retained for auditing.
+
+The resource cost $C(v)$ (such as tool calls) constrains feasible operations, and $c_v$ (such as loss-equivalent compute, tool fees and latency) is a distinct objective term. Their conversion is application-dependent. A practical implementation can use task-conditioned independent scoring, activate dependency-aware inference only when supported, and plan more than one check when complementarity is plausible. The formal uncertainty condition in Section~\ref{sec:uncertainty} is distinct from the empirical likelihood-ratio gate. A deployment would require credible uncertainty calibration, scalable inference, verified repair, conflict handling and a lifecycle policy; the evaluated experiments cover only subsets of these operations.
+\FloatBarrier
+\section{Analytical characterization}
+\subsection{Single-item decision regions}\label{sec:single}
+Consider a static binary decision: invalidity probability $p$, invalid reuse loss $L>0$, perfect repair cost $R$ with $0<R<L$, and verification cost $c\ge0$. Valid reuse loss is zero and no other terminal action is available. For a perfect verifier followed by repair when invalid, expected losses are $pL$, $R$ and $c+pR$ for reuse, repair and verification respectively. Strictly optimal verification requires
+\begin{equation}\frac{c}{L-R}<p<1-\frac{c}{R}.\end{equation}
+The interval exists only if $c<R(L-R)/L$ (for $c=0$, verification strictly improves risk at interior $p$). This follows by comparing $c+pR$ with each of the two terminal risks. The optimal action below and above the verification interval is reuse and repair, respectively, subject to ties; if the interval is empty the direct reuse--repair boundary is $p=R/L$. With sensitivity $s$ and specificity $r$ (positive indicates invalidity), let $\alpha=ps+(1-p)(1-r)$. The expected post-observation risk is $\min(psL,R\alpha)+\min(p(1-s)L,R(1-\alpha))$. Subtracting this quantity and $c$ from $\min(pL,R)$ yields the exact net verification value for this restricted model.
+\subsection{Dependency-conditioned value}
+\begin{proposition}Let $X_1$ be the task-relevant invalidity indicator and $X_2$ a neighboring indicator. For two binary invalidity indicators with equal marginal probability $0<p<1$ and correlation $\rho\in[0,1]$, under the static two-action loss of Section~\ref{sec:single}, a perfect observation of $X_2$ has strictly positive gross decision value precisely when
+\[\rho>\begin{cases}(\tau-p)/(1-p),&p\le\tau,\\(p-\tau)/p,&p>\tau,\end{cases}\qquad \tau=R/L.\]
+\end{proposition}
+\begin{proof}The conditional invalidity probabilities are $p_1=p+\rho(1-p)$ and $p_0=p(1-\rho)$. The gross value is $\min(pL,R)-p\min(p_1L,R)-(1-p)\min(p_0L,R)$. The piecewise linear risk is strictly improved only when the conditional probabilities lie on opposite sides of the decision threshold. Solving the two inequalities gives the stated result.\end{proof}
+More explicitly, the cost-adjusted threshold is
+\begin{equation}
+\rho>
+\begin{cases}
+\dfrac{\tau-p+c/(Lp)}{1-p}, & p\le\tau,\\[4pt]
+\dfrac{p-\tau+c/[L(1-p)]}{p}, & p>\tau .
+\end{cases}
+\label{eq:netthreshold}
+\end{equation}
+For $p\le\tau$ the positive gross value is $Lp(p_1-\tau)$ when $p_1>\tau$; for $p>\tau$ it is $L(1-p)(\tau-p_0)$ when $p_0<\tau$. Otherwise it is zero. Subtract $c$ to obtain Eq.~\eqref{eq:netthreshold}. A threshold at or above one makes strict benefit infeasible. The result concerns one neighboring observation, not arbitrary graphs, unequal marginals or correlated verifier noise. It also shows that an informative observation need not be useful: at $p=.1$, $L=100$, $R=30$ and $c=1$, a neighboring check requires $\rho>1/3$ for positive net value.
+\subsection{Complementarity and sequential acquisition}
+For a fixed set of checks $S$ with observations $Y_S$, define gross value $F(S)=J(b)-E[J(b^{S,Y_S})]$. Provided observations can be ignored and terminal options are unchanged, observing additional evidence cannot increase optimized expected terminal risk. It need not exhibit diminishing marginal returns.
+
+\begin{proposition}
+Greedy stopping based solely on positive one-step net value is not generally optimal, even with a static binary invalidity state and conditionally independent, symmetric checks.
+\end{proposition}
+\begin{proof}
+Use the original E01.4A parameters: $p=0.1$, $L=100$, $R=30$, each check has sensitivity and specificity $0.8$, and $c=1$. Before checking, reuse has minimal risk $10$. The joint masses of invalidity and the positive/negative observations are $0.08$ and $0.02$; observation probabilities are $0.26$ and $0.74$. The minimum weighted risks are $7.8$ and $2$, hence the one-check risk is $9.8$. For two checks, probabilities of two positives, mixed signs and two negatives are $0.10$, $0.32$ and $0.58$, and joint invalidity masses are $0.064$, $0.032$ and $0.004$. Weighted optimal risks are $3$, $3.2$ and $0.4$, giving $6.6$. Thus $F(\{1\})-c=-0.8$, but $F(\{1,2\})-2c=1.4>0$. The second marginal gross value $3.2$ exceeds the first $0.2$. Greedy positive-value stopping chooses no check even though the two-check plan improves net loss.
+\end{proof}
+This calculation matches the archived source, not a new experiment. After a positive first check, the conditional gross value of a second is $3.2/0.26\approx12.31$, exceeding its unconditional value; adaptive diminishing returns therefore also fails in this example. This is a counterexample for the specified objective, not a claim that all forms of active learning lack adaptive submodularity.
+
+For repeated conditionally independent observations of a static state, let $O_0=p/(1-p)$, $O_\tau=\tau/(1-\tau)$, and favorable likelihood ratio $\ell=(1-s)/r\in(0,1)$. If $O_0>O_\tau$ and favorable observations have positive probability, the minimum count required for strict reversal toward reuse is
+\[
+k_{\min}=\left\lfloor \frac{\log(O_0/O_\tau)}{\log(1/\ell)}\right\rfloor+1.
+\]
+Indeed $O_0\ell^k<O_\tau$ exactly for $k>\log(O_0/O_\tau)/\log(1/\ell)$. No shorter sequence can reverse the decision when other outcomes have likelihood ratios at least $\ell$. Reversal does not establish positive net value after cumulative cost.
+
+For fixed task, posterior and remaining set $S$ of feasible checks, let $V_0(b,S)=J(b)$. With check depth $k$ and loss costs $c_v$, the exact recursion is
+\[
+V_k(b,S)=\min\big\{J(b),\min_{v\in S}[c_v+
+E_YV_{k-1}(b^{v,Y},S\setminus\{v\})]\big\}.
+\]
+A separate remaining resource variable may further restrict $S$. Choosing depth only when complementary evidence is plausible trades decision quality against computation; no generic optimality guarantee is made for a truncated policy.
+\subsection{Uncertainty and identification}\label{sec:uncertainty}
+\begin{proposition}Let $g(z)=L(a_I,z)-L(a_D,z)$ be the paired loss advantage of a dependency-aware action over an independent action. If $\mathrm{TV}(P,\widehat P)\le\epsilon$, then $E_Pg\ge E_{\widehat P}g-\epsilon\operatorname{osc}(g)$.\end{proposition}
+\begin{proof}Subtract the minimum of $g$ and apply the total variation bound for bounded functions. The constant cancels in the difference of expectations.\end{proof}
+If $c_D$ is the incremental dependence-related cost, activation is sufficient for conditional relative improvement when $E_{\widehat P}g>c_D+\epsilon\operatorname{osc}(g)$. The distributions must refer to the same decision context and loss definition, and the bound must hold for the selected action pair. If the coverage event $\mathrm{TV}(P,\widehat P)\le\epsilon$ holds with probability at least $1-\delta$, then the stated relative-advantage conclusion holds on that event; no such coverage is established by the experiments. This is not absolute safety, a cumulative regret bound, or a guarantee under arbitrary distribution shift. The evaluated predictive gate does not construct a certified total variation radius.
+
+Observed positive-verifier frequency satisfies $q=ps+(1-p)(1-r)$. When $s+r\ne1$ and both rates are known, $p=(q+r-1)/(s+r-1)$ \cite{rogan}. Unknown rates make the marginal observation frequency insufficient to identify validity. For example, $(p,s,r)=(0.1,0.8,0.8)$ and $(0.3,0.75,0.95)$ both imply $q=0.26$. At a reuse--repair threshold $\tau=0.25$, the first world favors reuse and the second repair. No decision based only on that marginal frequency is optimal in both worlds. Gold labels, known reliability, or additional identifying restrictions are needed. The supplementary notes describe population identification of a constant hazard from three ages under stronger assumptions. For an identified set $\mathcal P$ containing the true distribution, $\inf_{P\in\mathcal P}E_Pg>c_D$ suffices for relative improvement. Structural dependency evidence, predictive accuracy and decision advantage are distinct. For example, at true invalidity probability $0.4$ and threshold $0.3$, an estimate of $0.29$ has smaller expected Brier loss than $0.6$ (excess Brier risks $0.0121$ versus $0.04$), yet chooses reuse instead of the optimal repair action. Thus improvement in a proper predictive score does not by itself establish improvement in task loss. Empirical coverage of such uncertainty sets is not established in this work.
+\subsection{Lifetime resource allocation}
+A persistent policy must satisfy $\sum_t C(a_t)\le B_0$ pathwise. At task epoch $t$, a terminal decision incurs task loss plus discounted continuation value; a verification incurs immediate cost and updates the belief and remaining budget within the same epoch. A finite within-task check cap ensures termination. A positive immediate verification value need not justify expenditure if future tasks have greater opportunity value. For a single confirmed-valid item with constant hazard $\lambda>0$, no new evidence, no repairs and $0<\theta<1$, a one-sided invalidity threshold $\theta$ is equivalent to age threshold $-\log(1-\theta)/\lambda$. This equivalence does not imply that one common TTL is optimal across heterogeneous tasks or that verification is always preferable to immediate repair.
+\section{Experimental methodology}
+\subsection{Evaluation structure}
+The evaluation comprises controlled decision problems (E01), sequential drift simulations (E02), historical software validation and replay (E03), and local LLM evaluations (E04--E05). Within each comparison, policies operate on matched scenarios, not on interchangeable tasks across experiments. We distinguish (a) correctness of probability and loss calculations, (b) forecasting, (c) decision loss, and (d) executable task outcomes. A passing implementation audit is not evidence of policy superiority. Table~\ref{tab:design} specifies the main empirical designs; the supplement gives the implementation mappings and limitations.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Evaluation design and claim boundaries.}
+\label{tab:design}
+\begin{tabularx}{\linewidth}{@{}p{.14\linewidth}p{.25\linewidth}XX@{}}
+\toprule
+Experiment & Design unit & Primary comparison & Evidence scope \\
+\midrule
+E01.2, 4, 5 & Matched synthetic cases, nested tests & Exact/greedy, dependency and verifier models & Conditional mathematical behavior \\
+E02 & Simulated trajectories, budgets, drift regimes & Independent vs dependency-aware and gated variants & Dynamic model and policy stress tests \\
+E03.5 & Historical versions with simulated workloads & Independent, TTL, dependent, informed & Retrospective labels, not live agents \\
+E04.3R & 20 API tasks, two snapshots, two LLMs & Eight policies, predefined options & Executable choices; eligibility differs \\
+E05.1C & 21 held-out API tasks, four packages & Six policies, two budgets, two models & Matched options; deterministic cached checks \\
+E05.2 & 36 fictional episodes, four targets each & Seven policies, two models & Controlled domains, not external validation \\
+E05.3 & Six environmental seeds, 24 epochs, two targets each & Nine policies, two models & Persistent fictional registry, 12-check budget \\
+\bottomrule
+\end{tabularx}
+\end{table}
+E01 isolates correlation, verification costs, complementarity and verifier misspecification. E02 studies stationary, abrupt and correlated drift, changing dependency structures and out-of-distribution regimes. E03 validates historical software claims across NumPy, pandas, scikit-learn and Pydantic versions; the replay uses simulated workloads and historical validity labels, with assumed repair, rather than live autonomous agents. The relative replay losses are not measured deployment costs.
+
+\subsection{LLM-assisted task execution and costs}
+Two local backends (Llama 3.2 3B and Qwen3 4B) were available; cloud-provider authentication did not succeed and cloud models are not part of the evaluated evidence. In a structured-interface pilot, all six responses satisfied the schema but only four classifications were correct. The memory-store audit passed 22 implementation checks; the executable verification audit passed 40 version-specific probe executions (27 valid and 13 invalid). These gates validate the selected interface and executable assertions rather than general verifier accuracy.
+
+E04.3R evaluates 320 model calls and 640 API choices across two snapshots and eight policies. Verification is a probe of the historical expression; evaluation executes the selected predefined option against a behavioral assertion. The LLM does not generate unrestricted code. A policy can restrict historical or alternative option eligibility, so the downstream comparison combines check allocation and decision restriction. The cost in protocol units is 10 per failed assertion, 3 per abstention, 1 per check and 1 per alternative implementation selected.
+
+E05.1C uses the 21 accepted tasks from E05.1B (10 invalidated, 11 retained historical implementations, seven distinct candidate change commits). It makes both options available to all policies, including NoMemory, which receives the version and test objective but not the prior-success cue. Cached results of historical probes act as deterministic verification, while each chosen option is executed in the target environment. There are 96 inference calls across packages, policies, budgets and models, yielding 504 task decisions. The allocation proxy uses an assumed alternative cost of 1 and failure cost of 10; checks are allocated even if this proxy has nonpositive net value. The reported loss uses the E04 cost weights, not a learned real-world utility.
+
+E05.2 contains 36 fictional episodes (12 per domain), balanced among stable, local-change and shared-change modes, each with four records. Two local models and seven policies yield 504 calls and 2,016 individual choices. Matched-budget checking policies allocate two authoritative lookups per episode; AlwaysVerify allocates four. Wrong answers cost 10, abstentions cost 3, and checks cost 1. Dependent uses a fixed mixture weight of 0.5 with prior invalidity 0.35. Gated shares this allocation but removes verified obsolete historical cues from the prompt. It is therefore a presentation gate, not the likelihood-ratio dependency gate used in E02 or a certified activation rule.
+
+E05.3 consists of 108 trajectories: six seeds, two LLMs and nine policies, each with 24 epochs and two randomly sampled requested keys per epoch (2,592 inference calls and 5,184 choices). Six fictional registry keys belong to two groups of three. Shared shocks affect a group at epochs 5, 13 and 19 (zero-based indexing), and independent changes occur with probability 0.035 per key per epoch. The simulated current value is available only to the deterministic lookup and evaluator. Wrong-answer costs are selected from 5, 10 and 20; abstention and check costs are 3 and 1. Stale choice means returning the stored historical value when it differs from current truth. Contamination measures the number of invalid stored values summed over epochs, not the number of failed tasks. Matched-budget variants receive 12 checks per trajectory, limited to at most two requested keys per epoch; AlwaysVerify performs 48, and Reuse none. TTL prioritizes oldest memory and checks at age at least five epochs. The independent score uses $1-\exp(-0.06\,\text{age})$; the dependent score adds a fixed 0.5 common-shock mixture within a group. The VAMP variant also raises the check threshold when future demand competes for remaining budget and suppresses checked historical cues. These are heuristic approximations, not fitted hazards, exact joint filtering or an optimal constrained policy. See the supplement for ablation distinctions.
+
+\subsection{Metrics and inference}
+Report loss alongside successful, incorrect and abstained outcomes and check expenditure rather than treating abstention as success. For E05.2--3, stale counts separately identify incorrect reuse of historical values. Forecasting uses Brier score where available; it is not directly comparable to task loss. Costs are protocol units. Archived bootstrap intervals are descriptive and not multiplicity-adjusted. For E05.3, use the independent environmental seed as the paired unit, averaging the two model-specific differences within each seed; exact two-sided sign-flip tests enumerate the $2^6$ possible signs under sign exchangeability. Holm adjustment covers eight comparator contrasts. With six units the minimum attainable nonzero two-sided $p$-value is $2/64=0.03125$, so none can pass the first Holm threshold $0.05/8=0.00625$. The inference is intrinsically low resolution; absence of corrected significance is not evidence of equivalence. Raw task judgments do not provide 576 independent replicates per policy.
+\FloatBarrier
+\section{Results}
+\subsection{Dependency and complementarity}
+Table~\ref{tab:vamp_1} and Figure~\ref{fig:02} show that correctly specified dependence increases verification value as correlation increases in E01.2. At zero correlation, misspecified inference raises mean loss to 52.547 from 39.217. At maximal correlation, dependent inference reduces mean loss by 29.71\%. These results are conditional on the controlled joint model.
+\input{tables/Table_01.tex}
+\fig{02}{E01.2: dependency-conditioned verification value, with 1,000 matched scenarios per correlation condition.}
+Table~\ref{tab:vamp_2} and Figure~\ref{fig:03} report 43,838 ordinary violations among 240,000 comparisons and 117,637 adaptive violations among 420,000 comparisons. These are nested comparisons, not independent observations. Depth-two planning can reduce greedy regret in the evaluated settings, but gains vary and need not justify planning overhead. The result supports selective lookahead rather than a general optimality claim.
+\input{tables/Table_02.tex}
+\fig{03}{E01.4B--C: diminishing-return violations and excess loss relative to exact adaptive planning.}
+\subsection{Misspecification and drift}
+In E01.5B, archived harmful-comparison rates for Bayesian model averaging and overconfident inference are 26.57\% and 42.70\%, respectively. The finite-model robust policy's zero observed harm is conditional on its constructed model set (Figure~\ref{fig:04}); this is not a confidence bound for unseen populations. Predictive gating yields positive paired intervals in correlated-high drift at both budgets, but a negative interval under stationary-high drift at budget two (Table~\ref{tab:vamp_3}). Figure~\ref{fig:05} shows the variation across drift and out-of-distribution regimes. Predictive gating cannot be interpreted as a certified decision-advantage mechanism. The earlier E02.2B forecast evaluation likewise shows specificity: at budget four in correlated drift, AD Brier score was $0.047190$ versus $0.076768$ for independent inference, whereas stationary scores were $0.034808$ and $0.034559$. In E02.3A, dependent greedy verification outperformed independent VOI in both correlated regimes at each budget, but had negative paired gains in abrupt and stationary-high regimes at budget two. These archived comparisons motivate evidence gating rather than demonstrating its universal superiority. They also show why forecasting and closed-loop loss must be evaluated separately.
+\fig{04}{E01.5B: harmful comparison fractions under verifier misspecification.}
+\input{tables/Table_03.tex}
+\fig{05}{E02.3C and E02.7: archived paired bootstrap estimates under drift and out-of-distribution regimes. Positive gains favor the evaluated variant. Intervals are not multiplicity-adjusted.}
+\subsection{Historical and executable evaluation}
+Historical replay favors independent inference over the fixed dependent and adaptive variants at both budgets; the predictive gate reproduces independent results (Table~\ref{tab:vamp_4}). In E04.3R, both fixed and adaptive dependent variants pass all 40 new-version evaluations with 16 checks, compared with 40 checks for AlwaysVerify (Table~\ref{tab:vamp_5}); this is 60\% fewer checks and loss 52 rather than 66. However, predefined policy-specific implementation eligibility may influence the comparison. Fixed and adaptive variants are tied; there is no demonstrated adaptive advantage. The evidence-gated variant reproduces independent outcomes rather than activating dependence for these decisions. In the expanded software evaluation with matched options, dependent inference reduces aggregate loss from 323 to 294 (8.98\%) relative to independent inference at the same 24 checks. It loses to random checking (280) and NoMemory (213, 66 of 84 choices correct). AlwaysVerify incurs loss 366 and only 44 of 84 correct choices, illustrating that provision of a check result does not ensure its use by the LLM (Table~\ref{tab:vamp_6}). In the controlled cross-domain evaluation, Gated reduces loss from 1233 to 1182, while stale outcomes increase from 36 to 44 (Table~\ref{tab:vamp_7}); random checking has nearly identical loss (1183), and AlwaysVerify has lower loss (991) with twice the check expenditure. These findings demonstrate that aggregate utility and stale-action avoidance are not interchangeable objectives (Figure~\ref{fig:06}).
+\input{tables/Table_04.tex}
+\input{tables/Table_05.tex}
+\input{tables/Table_06.tex}
+\input{tables/Table_07.tex}
+\fig{06}{Historical replay and LLM-based evaluation. Workloads and policy variants differ; relative losses are descriptive, not pooled treatment effects.}
+\subsection{Persistent memory maintenance}
+Table~\ref{tab:vamp_8} and Figure~\ref{fig:07} show aggregate loss of 2293 for VAMP, 2380 for Independent, 3010 for NoUpdate and 1922 for TTL. AlwaysVerify incurs loss 757 with four times the matched verification budget. The observed VAMP advantage over Independent is 3.66\%, while VAMP incurs 19.30\% more loss than TTL. VAMP produces 313 of 576 correct decisions (54.34\%) and 157 stale choices (27.26\% of decisions), compared with TTL's 379 correct (65.80\%) and 129 stale (22.40\%). Contamination is 668 versus 560 invalid-record epochs respectively. These descriptive differences disfavor VAMP against the strongest matched-budget baseline in this workload. The NoUpdate contrast is consistent with benefits from validated maintenance, but disables both content updates and confirmation-time advancement. The VAMP--Dependent comparison combines prompt suppression with reservation behavior. NoReserve retains prompt suppression and differs in threshold adjustment; it is a closer reservation ablation. None licenses attribution of the full architecture's effect to a single mechanism. None of the eight paired comparisons remains significant after Holm adjustment (Table~\ref{tab:vamp_9}).
+\input{tables/Table_08.tex}
+\input{tables/Table_09.tex}
+\fig{07}{E05.3: aggregate loss, task outcomes and verification expenditure across six environmental replications and two models. TTL is the strongest matched-budget policy.}
+\FloatBarrier
+\section{Discussion and limitations}
+\subsection{What the evidence establishes}
+RQ1 is answered conditionally by the binary thresholds: a check must affect a decision and offset cost. E01.2 shows substantial benefit under correctly specified high correlation and harm when the model is misspecified. RQ2 is answered by a concrete complementarity counterexample and an uncertainty-dependent sufficient condition; it does not imply that a deeper plan is always warranted. The gate evaluated under E02 is predictive, not a calibrated certificate, and the fixed/adaptive dependence results do not establish learned structure. RQ3 has mixed empirical support. Controlled executable results favor dependent variants in one restricted pilot, but matched-option software tasks favor NoMemory, and the persistent-memory workload favors TTL and unconstrained AlwaysVerify. The strongest conclusion is conditional suitability of dependency-aware revalidation, including the importance of baseline fallback, rather than an agent-level win.
+
+\paragraph{Worked interpretation.} A confirmed historical NumPy alias may remain in memory after a new library release. The event can increase its predicted invalidity and that of other claims sharing provenance, without assuming those claims causally depend on the alias. An executable check returning an error justifies marking the tested content invalid within the new version. For an unchecked related claim, the posterior can change but no confirmation timestamp is advanced. The agent then compares reuse, a check, replacement and abstention using task loss and remaining budget. A replacement, such as a version-appropriate scalar type, is recorded as confirmed only if its own assertion passes. The earlier value remains retrievable as historical evidence but is not eligible as current knowledge. The empirical pilots test parts of this sequence; the worked sequence is a framework illustration, not a separately executed end-to-end trial.
+
+\subsection{Threats to validity and boundaries}
+\textbf{Construct validity.} Loss weights are synthetic preference models, not externally elicited utilities. Stale-choice frequency and incorrect-record epochs capture different processes; neither alone measures downstream damage. E05.3's probabilities use a fixed hazard and a common-shock heuristic with item-specific ages, not a coherent learned joint filter. Its historical-value probability cue can be inconsistent when a corrected record is checked in the same epoch. In particular, a probability of zero for the now-confirmed key may be displayed beside the pre-check historical value under Independent or Dependent. The archived-record audit found this inconsistency for 38 of 144 Independent and 40 of 144 Dependent verification operations. VAMP and NoReserve suppress the checked historical cue, so differences in prompt presentation prevent attributing downstream changes exclusively to probabilistic dependency inference. The causal effect of this inconsistency was not separately estimated. Prompt presentation and decision restriction are therefore part of the evaluated implementations.
+
+\textbf{Internal validity.} The historical benchmark uses known-version labels, simulated workloads and selected executable assertions, not prospective discovery of arbitrary knowledge changes. E04.3R differs in eligible options across policies. E05.1C makes alternatives equally available but uses a cached deterministic verification oracle and fixed replacement candidates. NoMemory therefore remains a strong informed comparator. E05.2 and E05.3 use authoritative fictional lookups; general evidence reliability, correlated tool errors and conflict resolution in real deployments are not established by them. E05.3 NoUpdate jointly changes content and confirmation time. Its fixed model weights and reserve threshold were not calibrated in a held-out operational environment.
+
+\textbf{Statistical and external validity.} Nested comparisons within simulation cases and choices within a trajectory cannot be treated as independent trials. The E05.3 six-unit paired test has limited power; models provide two observed backends, not a population sample. The fictional factual, user-state and procedural records probe controlled semantic formats, not natural-world domains. Only four software libraries form the historical executable comparison. Direct benchmarks against recent validity-oriented memory systems, real-agent long-horizon deployments, learned event-aware hazards, uncertainty-set coverage, adversarial evidence, memory growth/archival and reliable cascade estimation remain unestablished. The theoretical benefits assume the observation model and action losses are correctly specified within the stated uncertainty set; they are not unrestricted robustness guarantees.
+
+\subsection{Implications for policy design}
+A deployable scheduler should treat independent inference or TTL as legitimate comparators, not as inferior defaults. Favor dependency checking where incremental advantage is credible; otherwise fall back to a simpler policy. Use a bounded lookahead when threshold-crossing evidence can be complementary, and separate verification from validated replacement. A resource-aware policy should model future demand rather than spend all checks on the current task. These are testable design implications. The present evidence does not justify deploying VAMP-V5 as an integrated, dependable autonomous agent. Further evaluation, if pursued, should be targeted to unresolved claims (matched contemporary baselines and independently replicated realistic workloads), not repetitions of the completed experiments.
+
+\section{Conclusion}
+Persistent memory revalidation is a decision problem in which evidence reliability, dependency structure, task losses and resources jointly determine whether checking is worthwhile. The restricted analytical results make the conditions for neighboring evidence and complementarity explicit, and the uncertainty analysis distinguishes evidence for dependence from evidence of decision advantage. Across archived experiments, dependency awareness is useful under supported correlation but can hurt when poorly specified or when other policies better exploit the workload. The long-horizon result, including the competitiveness of TTL and the inability to establish multiplicity-adjusted superiority, limits claims for VAMP. A defensible architecture makes these conditional benefits and failure modes explicit rather than equating greater model complexity with reliable memory maintenance.
+\section*{Data and code availability}
+The private reproducibility bundle includes the E07 evidence archive, the available source and historical benchmark materials, and an experiment-to-artifact index. It preserves all nine empirical tables and seven original figures. An archived-record audit reconciled the nine numeric tables, their rendered table bodies, key controlled results, source hashes and the E05.3 paired inference (44 grouped checks). The audit independently rescored archived fictional-record responses against frozen protocol states; the E04 executable judgments were checked against logged results, not re-executed. Table~\ref{tab:vamp_3} interval endpoints were compared with the saved bootstrap output and not independently resampled. No completed experiment was rerun. The bundle is prepared for author review; public accession, release permissions, per-run model-digest attestation and full independent replication are not yet established. The initial local model inventory records both model digests. The supplementary notes identify the audit and release dependencies.
+\begin{thebibliography}{99}
+\bibitem{packer} C. Packer et al. MemGPT: Towards LLMs as operating systems. arXiv:2310.08560, 2023. \url{https://arxiv.org/abs/2310.08560}.
+\bibitem{mem0} P. Chhikara, D. Khant, S. Aryan, T. Singh and D. Yadav. Mem0: Building production-ready AI agents with scalable long-term memory. arXiv:2504.19413, 2025. \url{https://arxiv.org/abs/2504.19413}.
+\bibitem{zep} P. Rasmussen, P. Paliychuk, T. Beauvais, J. Ryan and D. Chalef. Zep: A temporal knowledge graph architecture for agent memory. arXiv:2501.13956, 2025. \url{https://arxiv.org/abs/2501.13956}.
+\bibitem{substitutes} Y. Chen and B. Waggoner. Informational substitutes. arXiv:1703.08636, 2017. \url{https://arxiv.org/abs/1703.08636}.
+\bibitem{ec2} D. Golovin, A. Krause and D. Ray. Near-optimal Bayesian active learning with noisy observations. arXiv:1010.3091, 2010. \url{https://arxiv.org/abs/1010.3091}.
+\bibitem{decisionregion} S. Javdani, Y. Chen, A. Karbasi, A. Krause, D. Bagnell and S. Srinivasa. Near optimal Bayesian active learning for decision making. AISTATS, PMLR 33:430--438, 2014. \url{https://proceedings.mlr.press/v33/javdani14.html}.
+\bibitem{spibb} R. Laroche, P. Trichelair and R. Tachet des Combes. Safe policy improvement with baseline bootstrapping. ICML, PMLR 97:3652--3661, 2019. \url{https://proceedings.mlr.press/v97/laroche19a.html}.
+\bibitem{howard} R. A. Howard. Information value theory. IEEE Transactions on Systems Science and Cybernetics, 2(1):22--26, 1966. \url{https://doi.org/10.1109/TSSC.1966.300074}.
+\bibitem{golovin} D. Golovin and A. Krause. Adaptive submodularity: Theory and applications in active learning and stochastic optimization. Journal of Artificial Intelligence Research, 42:427--486, 2011.
+\bibitem{cho} J. Cho and H. Garcia-Molina. Effective page refresh policies for web crawlers. ACM Transactions on Database Systems, 28(4):390--426, 2003. \url{https://doi.org/10.1145/958942.958945}.
+\bibitem{aoii} A. Maatouk et al. The age of incorrect information: A new performance metric for status updates. arXiv:1907.06604, 2019 (v2, 2020). \url{https://arxiv.org/abs/1907.06604}.
+\bibitem{rogan} W. J. Rogan and B. Gladen. Estimating prevalence from the results of a screening test. American Journal of Epidemiology, 107(1):71--76, 1978. \url{https://doi.org/10.1093/oxfordjournals.aje.a112510}.
+\bibitem{hui} S. L. Hui and S. D. Walter. Estimating the error rates of diagnostic tests. Biometrics, 36(1):167--171, 1980. \url{https://pubmed.ncbi.nlm.nih.gov/7370371/}.
+\bibitem{adeli} S. Adeli. Strategic verification for long-running LLM agents. Digital, 6(4):95, 2026. \url{https://doi.org/10.3390/digital6040095}.
+\bibitem{nakayashiki} K. Nakayashiki. When stale constraints go unchecked: Budgeted verification failures in inherited agent memory. arXiv:2608.25553v3, 2026 (archived manuscript).
+\bibitem{chao} H. Chao et al. STALE: Can LLM agents know when their memories are no longer valid? arXiv:2605.06527, 2026. \url{https://arxiv.org/abs/2605.06527}.
+\bibitem{chen} E. Chen, S. Wang and C. G. Brinton. Fresh memory, stale plans: Derivation currency for distributed LLM-agent memory. arXiv:2609.03340v2, 2026. \url{https://arxiv.org/abs/2609.03340v2}.
+\bibitem{zhou} S. Zhou et al. Validity is not visibility: A lifecycle FSM for agent memory. EMNLP, pages 5895--5913, 2026. \url{https://doi.org/10.18653/2026.emnlp-main.260}.
+\bibitem{wang} H. Wang et al. MemGuard: Persisting verifier signals for LLM-agent memory governance. EMNLP, pages 9677--9708, 2026. \url{https://doi.org/10.18653/2026.emnlp-main.423}.
+\bibitem{banerjee} P. Banerjee, M. Moshtaghi and A. Chadha. WK-Drift: Benchmarking procedural memory maintenance under world knowledge drift. Findings of IJCNLP-AACL, pages 2719--2736, 2026. \url{https://doi.org/10.18653/2026.findings-aacl.140}.
+\end{thebibliography}
+\end{document}

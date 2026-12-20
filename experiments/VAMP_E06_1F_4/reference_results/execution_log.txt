@@ -1,0 +1,94 @@
+Development: 60; validation: 30; held-out: 0
+COMMON-HISTORY CALIBRATION
+hidden joint Brier 0.17631 AUC 0.80888
+hidden independent Brier 0.18315 AUC 0.79577
+signal joint Brier 0.1653 AUC 0.82936
+signal independent Brier 0.17357 AUC 0.81343
+VALIDATION GRID ttl_3_1 mean loss 87.85
+VALIDATION GRID ttl_3_2 mean loss 93.667
+VALIDATION GRID ttl_5_1 mean loss 90.55
+VALIDATION GRID ttl_5_2 mean loss 90.383
+VALIDATION GRID ttl_7_1 mean loss 88.517
+VALIDATION GRID ttl_7_2 mean loss 87.333
+VALIDATION GRID immediate_0_0.0 mean loss 97.983
+VALIDATION GRID immediate_0_0.5 mean loss 90.317
+VALIDATION GRID immediate_0_1.5 mean loss 86.1
+VALIDATION GRID sequential_2_0.5 mean loss 94.033
+VALIDATION GRID sequential_2_1.5 mean loss 88.9
+VALIDATION GRID sequential_4_0.5 mean loss 95.967
+VALIDATION GRID sequential_4_1.5 mean loss 89.017
+VALIDATION GRID sequential_6_0.5 mean loss 95.883
+VALIDATION GRID sequential_6_1.5 mean loss 90.067
+VALIDATION SELECTED POLICIES
+hidden ttl loss 88.867 checks 11.933 coverage 0.652
+hidden immediate loss 87.8 checks 12.0 coverage 0.654
+hidden sequential loss 93.433 checks 12.0 coverage 0.635
+hidden Reuse loss 127.767 checks 0.0 coverage 0.169
+hidden RandomSpread loss 97.433 checks 12.0 coverage 0.572
+hidden AlwaysVerify loss 48.0 checks 48.0 coverage 1.0
+hidden Seq_NoFuture loss 87.8 checks 12.0 coverage 0.654
+hidden Seq_NoReservation loss 106.867 checks 12.0 coverage 0.419
+hidden Seq_NoSharedShock loss 90.2 checks 12.0 coverage 0.617
+signal ttl loss 85.8 checks 11.933 coverage 0.669
+signal immediate loss 84.4 checks 12.0 coverage 0.699
+signal sequential loss 84.367 checks 12.0 coverage 0.686
+signal Reuse loss 127.3 checks 0.0 coverage 0.199
+signal RandomSpread loss 92.733 checks 12.0 coverage 0.591
+signal AlwaysVerify loss 48.0 checks 48.0 coverage 1.0
+signal Seq_NoFuture loss 84.4 checks 12.0 coverage 0.699
+signal Seq_NoReservation loss 99.7 checks 12.0 coverage 0.467
+signal Seq_NoSharedShock loss 85.033 checks 12.0 coverage 0.658
+{
+  "status": "DEVELOPMENT_VALIDATION_COMPLETE",
+  "held_out_generated": 0,
+  "new_llm_calls": 0,
+  "selected": {
+    "ttl": {
+      "config": [
+        7,
+        2
+      ],
+      "label": "ttl_7_2",
+      "mean_loss": 87.33333333333333
+    },
+    "immediate": {
+      "config": [
+        0,
+        1.5
+      ],
+      "label": "immediate_0_1.5",
+      "mean_loss": 86.1
+    },
+    "sequential": {
+      "config": [
+        2,
+        1.5
+      ],
+      "label": "sequential_2_1.5",
+      "mean_loss": 88.9
+    }
+  },
+  "validation_descriptive_gaps": [
+    {
+      "mode": "hidden",
+      "mean_delta": 4.566666666666666,
+      "sd_delta": 23.43249046079828,
+      "wins": 10,
+      "ties": 1,
+      "losses": 19
+    },
+    {
+      "mode": "signal",
+      "mean_delta": -1.4333333333333333,
+      "sd_delta": 22.547548736458882,
+      "wins": 14,
+      "ties": 1,
+      "losses": 15
+    }
+  ],
+  "total_runs": 1260,
+  "calibration_rows": 2880,
+  "elapsed_seconds": 9.89067515700026,
+  "note": "Validation-selected performances are optimistic; not independent test evidence."
+}
+E06.1F.4 DEVELOPMENT AND VALIDATION COMPLETED

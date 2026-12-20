@@ -1,0 +1,9 @@
+Comparator,Mean gain,Exact p,Holm p
+AlwaysVerify,-128.0,0.03125,0.25
+Dependent,6.166666666666667,0.625,1.0
+Independent,7.25,0.59375,1.0
+NoReserve,10.083333333333334,0.59375,1.0
+NoUpdate,59.75,0.03125,0.25
+Random,77.25,0.03125,0.25
+Reuse,106.25,0.03125,0.25
+TTL,-30.916666666666668,0.3125,1.0

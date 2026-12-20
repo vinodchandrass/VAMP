@@ -1,0 +1,28 @@
+test_clone_isolation (test_e06_validity_core.ValidityTests.test_clone_isolation) ... ok
+test_cross_group_information_via_model (test_e06_validity_core.ValidityTests.test_cross_group_information_via_model) ... ok
+test_events_explicit (test_e06_validity_core.ValidityTests.test_events_explicit) ... ok
+test_exact_correlated_observation (test_e06_validity_core.ValidityTests.test_exact_correlated_observation) ... ok
+test_exact_observation_independent (test_e06_validity_core.ValidityTests.test_exact_observation_independent) ... ok
+test_heterogeneous_confirmation_history (test_e06_validity_core.ValidityTests.test_heterogeneous_confirmation_history) ... ok
+test_heterogeneous_local_rates (test_e06_validity_core.ValidityTests.test_heterogeneous_local_rates) ... ok
+test_impossible_observation_state_unchanged (test_e06_validity_core.ValidityTests.test_impossible_observation_state_unchanged) ... ok
+test_independent_survival (test_e06_validity_core.ValidityTests.test_independent_survival) ... ok
+test_joint_lookup_information_value (test_e06_validity_core.ValidityTests.test_joint_lookup_information_value) ... ok
+test_model_uncertainty (test_e06_validity_core.ValidityTests.test_model_uncertainty) ... ok
+test_no_spontaneous_recovery (test_e06_validity_core.ValidityTests.test_no_spontaneous_recovery) ... ok
+test_noisy_observation (test_e06_validity_core.ValidityTests.test_noisy_observation) ... ok
+test_observation_not_refresh (test_e06_validity_core.ValidityTests.test_observation_not_refresh) ... ok
+test_single_lookup_value (test_e06_validity_core.ValidityTests.test_single_lookup_value) ... ok
+test_terminal_threshold (test_e06_validity_core.ValidityTests.test_terminal_threshold) ... ok
+test_total_probability (test_e06_validity_core.ValidityTests.test_total_probability) ... ok
+test_transition_normalised (test_e06_validity_core.ValidityTests.test_transition_normalised) ... ok
+test_unknown_event_not_silently_accepted (test_e06_validity_core.ValidityTests.test_unknown_event_not_silently_accepted) ... ok
+test_zero_hazard_zero_information (test_e06_validity_core.ValidityTests.test_zero_hazard_zero_information) ... ok
+test_zero_hypothesis_likelihood (test_e06_validity_core.ValidityTests.test_zero_hypothesis_likelihood) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.040s
+
+OK
+
+Python 3.12.16 / NumPy 2.3.5

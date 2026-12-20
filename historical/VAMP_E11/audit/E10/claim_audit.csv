@@ -1,0 +1,45 @@
+id,source,detail,status,scope
+T01,Table_01.csv,"5 rows, 4 numeric fields",PASS,recomputed
+E01.2,E01_2/trial_results.csv,"5000 unique trial/correlation pairs, 1000 each; reduction at rho=1: 29.71035997%",PASS,recomputed
+T02,Table_02.csv,"5 rows, 4 numeric fields",PASS,recomputed
+E01.4B,E01_4B/trial_results.csv,"{'ordinary_violations': 43838, 'ordinary_tests': 240000, 'adaptive_violations': 117637, 'adaptive_tests': 420000}",PASS,recomputed
+E01.5B,E01_5B/trial_results.csv,"8100 paired cases, harmful (excess >1e-9): {'VAMP_BMA': 2152, 'overconfident': 3459, 'VAMP_R': 0}",PASS,recomputed
+T03,Table_03.csv,"10 rows, 3 numeric fields",PASS,mean recomputed; interval endpoints matched to archive (not bootstrapped again)
+E02.3C,E02_3C/trial_results.csv,"4000 unique records, decomposition and 500 matched conditions",PASS,recomputed
+E02.2B,E02_2B/trial_results.csv,"B4 AD/independent, correlated and stationary: [np.float64(0.047189788196559876), np.float64(0.07676830433087635), np.float64(0.03480820200552749), np.float64(0.03455902790725888)]",PASS,recomputed
+E02.3A,E02_3A/trial_results.csv,"{('abrupt', 1): -0.6308099752435419, ('abrupt', 2): -2.747733552065138, ('correlated_high', 1): 8.934909171044795, ('correlated_high', 2): 7.5216972154144, ('correlated_low', 1): 2.6925104144718977, ('correlated_low', 2): 2.1584963984260255, ('stationary_high', 1): -1.0257586094827642, ('stationary_high', 2): -3.3421368922117285, ('stationary_low', 1): 0.4320324568860129, ('stationary_low', 2): 0.33419564482425745}",PASS,recomputed
+T04,Table_04.csv,"9 rows, 2 numeric fields",PASS,recomputed
+E03.5,E03_5/trial_results.csv,7200 unique replay outcomes; matched design,PASS,recomputed
+T05,Table_05.csv,"8 rows, 5 numeric fields",PASS,recomputed
+E04.3R,E04_3R/runs.jsonl,320 unique calls; 640 task choices; recorded loss decomposition,PASS,recomputed
+E05.1B,E05_1B/benchmark.json + raw.json,"21 accepted, 10 invalidated, 11 retained, 7 commits, 4 packages",PASS,recomputed
+T06,Table_06.csv,"6 rows, 5 numeric fields",PASS,recomputed
+E05.1C,E05_1C/runs.jsonl,96 unique calls; 504 decisions; cost and budget; cached/new execution disagreement=0,PASS,recomputed
+T07,Table_07.csv,"7 rows, 6 numeric fields",PASS,recomputed
+E05.2,E05_2/protocol.json + runs.jsonl,"504 calls, 2016 decisions; independently decoded predictions and scored against frozen truth; budget and observation audit",PASS,recomputed
+T08,Table_08.csv,"9 rows, 7 numeric fields",PASS,recomputed
+E05.3,E05_3/protocol.json + runs.jsonl,"108 trajectories; 2592 calls, 5184 decisions; truth, stored state, evidence, supersession, budget, loss, contamination; contradictory cue instances {'Independent': 38, 'Dependent': 40}",PASS,recomputed
+T09,Table_09.csv,"8 rows, 3 numeric fields",PASS,recomputed
+STAT,E05.3 paired environmental seed differences,"8 contrasts, 64 sign configurations each, min raw p=.03125 and min Holm p=.25; no multiplicity-adjusted significance",PASS,recomputed
+HASH-E04_3R,E04_3R_downstream(1).py,source SHA256 equals frozen protocol,PASS,recomputed
+HASH-E05_1C,E05_1C_evaluate.py,source SHA256 equals frozen protocol,PASS,recomputed
+HASH-E05_2,E05_2_cross_domain.py,source SHA256 equals frozen protocol,PASS,recomputed
+HASH-E05_3,E05_3_long_horizon.py,source SHA256 equals frozen protocol,PASS,recomputed
+HASH-BENCHMARK,E05_1B/benchmark.json,exact bytes match E05.1C protocol,PASS,recomputed
+MATH,E01.4A exact rational arithmetic,"risk 0/1/2 checks = [10.0, 9.8, 6.6]",PASS,recomputed
+PNG-Figure_01,Figure_01.png,"(3504, 2286) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+PNG-Figure_02,Figure_02.png,"(4425, 2025) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+PNG-Figure_03,Figure_03.png,"(4425, 2025) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+PNG-Figure_04,Figure_04.png,"(4425, 2145) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+PNG-Figure_05,Figure_05.png,"(4425, 2505) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+PNG-Figure_06,Figure_06.png,"(4425, 2385) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+PNG-Figure_07,Figure_07.png,"(4425, 2448) px; (599.9988, 599.9988) dpi",PASS,"metadata and decode, not pixel-level data provenance"
+TEX-01,Table_01.tex,5 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-02,Table_02.tex,5 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-03,Table_03.tex,10 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-04,Table_04.tex,9 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-05,Table_05.tex,8 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-06,Table_06.tex,6 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-07,Table_07.tex,7 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-08,Table_08.tex,9 printed rows match archived CSV to displayed precision,PASS,recomputed
+TEX-09,Table_09.tex,8 printed rows match archived CSV to displayed precision,PASS,recomputed

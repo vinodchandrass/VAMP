@@ -1,0 +1,22 @@
+experiment,source_archive_or_relative_path,companion_evidence_path_or_bundle_path,scope
+E01.1,VAMP_E04_Integration.zip / scripts/E01_1_bayesian_voi.py,V1/results/E01_1/,Mathematical VOI and verifier sensitivity
+E01.2,VAMP_E04_Integration.zip / scripts/E01_2_dependency.py,V1/results/E01_2/,Dependency-conditioned simulated loss; Table 01
+E01.3,VAMP_E04_Integration.zip / scripts/E01_3_budgeted_optimisation.py,V1/results/E01_3/,Budgeted optimization
+E01.4A–C,VAMP_E04_Integration.zip / scripts/E01_4A_complementarity.py; E01_4B_submodularity.py; E01_4C_lookahead.py,V1/results/E01_4A/; E01_4B/; E01_4C/,"Complementarity, submodularity and lookahead; Table 02"
+E01.5A–B,VAMP_E04_Integration.zip / scripts/E01_5A_reliability.py; E01_5B_robust_verification.py,V1/results/E01_5A/; E01_5B/; E01_5A_original_20261213_073411/,Reliability and misspecification; archived originals retained
+E01.6,VAMP_E04_Integration.zip / scripts/E01_6_dependency_estimation.py; E01_6_finalize.py; E01_6_recovery_check.py,V1/results/E01_6/,Dependency estimation
+E02.1,VAMP_E04_Integration.zip / scripts/E02_1_temporal_simulator.py,V1/results/E02_1/,Temporal simulator
+E02.2–2B,VAMP_E04_Integration.zip / scripts/E02_2_temporal_validity.py; E02_2B_adaptive_dependency.py,V1/results/E02_2/; E02_2B/,Adaptive validity/dependency forecasts
+E02.3A–C,VAMP_E04_Integration.zip / scripts/E02_3A_closed_loop.py; E02_3B_adaptive_lookahead.py; E02_3C_evidence_gate.py,V1/results/E02_3A/; E02_3B/; E02_3C/,"Closed-loop decision, planning, gate; Table 03"
+E02.4,VAMP_E04_Integration.zip / scripts/E02_4_dynamic_dependency.py; E02_4_finalize.py; E02_4_recovery_check.py,V1/results/E02_4/,Dynamic dependence and recovery
+E02.5–7,VAMP_E04_Integration.zip / scripts/E02_5_verifier_recalibration.py; E02_6_scalability.py; E02_7_generalisation.py,V1/results/E02_5/; E02_6/; E02_6_pilot/; E02_7/; E02_7_pilot/,"Verifier, scale, generalization; pilots retained"
+E03.2–4,VAMP_E04_Integration.zip / scripts/E03_2_extract_changes.py; E03_3_api_probes.py; E03_3_extract_evidence.py; E03_3_numpy_probe.py; E03_4_repair_validation.py; VAMP_E03_2_Data.zip; VAMP_E03_3_Evidence.zip; VAMP_E03_3_Validation.zip; VAMP_E03_4_Integration.zip; VAMP_Change_Evidence.zip,V1/results/E03/*.json; benchmark/E03_validated_claims.csv; source archives,"Historical extraction, validation, repairs; original repos not bundled"
+E03.5,VAMP_E04_Integration.zip / scripts/E03_5_chronological.py; VAMP_E05_1_Source.zip,V1/results/E03/E03_5/,"Chronological replay, Table 04"
+"E04.1A,1C",VAMP_E04_Integration.zip / scripts/E04_1A_model_inventory.py; E04_1A_connectivity.py; E04_1C_local_inference.py,V1/results/E04/model_inventory.json; V5/results/E04/E04_1A_connectivity.json; E04_1C/,API failure retained; two local models
+E04.2A–C,VAMP_E04_Integration.zip / scripts/E04_2A_interface_test.py; E04_2A_response_audit.py; E04_2B_memory_validation.py; E04_2C_verification.py; src/,V5/results/E04/E04_2A/; E04_2B/; E04_2C/,"Interface, persistent memory, executable verification"
+E04.3 pilot and 3R,scripts/E04_3_integrated_pilot.py; scripts/E04_3R_downstream(1).py; VAMP_E05_1_Source.zip,V5/results/E04/E04_3_pilot/; E04_3R/,Original pilot and restricted option evaluation; Table 05
+E05.1B,scripts/E05_1B_build.py; VAMP_Change_Evidence.zip; benchmark/patch_provenance.csv,V5/results/E05/E05_1B/,Frozen benchmark protocol; source and patches exact
+E05.1C,scripts/E05_1C_evaluate.py,V5/results/E05/E05_1C/,Matched-option executable tasks; Table 06
+E05.2,scripts/E05_2_cross_domain.py,V5/results/E05/E05_2/,Controlled fictional formats; Table 07
+E05.3,scripts/E05_3_long_horizon.py,V5/results/E05/E05_3/,Controlled persistent trajectories; Tables 08–09
+E07–E10,audit/E10; manuscript/E09_revision_audit.md,VAMP_E07_Evidence.zip; manuscript/tables/; audit/E10,"Archived evidence, manuscript and read-only integrity audit; not new experiments"

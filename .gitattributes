@@ -1,0 +1,7 @@
+# Frozen source and evidence hashes refer to exact bytes.
+# Do not allow Git to transform line endings during clone/checkout.
+* -text
+*.zip binary
+*.sqlite binary
+*.png binary
+*.pdf binary

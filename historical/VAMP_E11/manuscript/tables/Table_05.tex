@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Executable LLM evaluation on new versions}
+\label{tab:vamp_5}
+\begin{tabular}{lrrrrr}
+\toprule
+policy & PASS & FAIL & ABSTAIN & checks & loss \\
+\midrule
+VAMP\_D & 40 & 0 & 0 & 16 & 52 \\
+VAMP\_AD & 40 & 0 & 0 & 16 & 52 \\
+Always\_Verify & 40 & 0 & 0 & 40 & 66 \\
+No\_Memory & 25 & 8 & 7 & 0 & 117 \\
+TTL & 28 & 11 & 1 & 20 & 147 \\
+Independent\_VOI & 28 & 11 & 1 & 20 & 147 \\
+VAMP\_EG & 28 & 11 & 1 & 20 & 147 \\
+Always\_Reuse & 13 & 22 & 5 & 0 & 235 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize New snapshot only; predefined implementation selection.
+\end{table}
