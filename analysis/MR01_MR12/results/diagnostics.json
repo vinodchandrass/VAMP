@@ -1,0 +1,33 @@
+{
+  "qualification": "Exploratory archived-record diagnostics; no new inference, simulation, policy retuning, or confirmatory analyses.",
+  "source_sha256": {
+    "registry": "2387171f915d4348fc93a94d9e1b8591bba5e2e9e695c3cea8efa1b4c505817a",
+    "calibration": "f46d06ef05bbb452b0b7f10ca77e5cadcd1e8f4e787af8a15e652ef972d81709",
+    "semantic": "a5e5d2841393a43f49f1d070d099f47bddabb68599b49ce1aebc3eb9149aa553"
+  },
+  "median_primary_delta": -2.0,
+  "bootstrap_seed": 8627,
+  "resamples": 20000,
+  "semantic_sign_test_p": 0.3876953125,
+  "historical_sha256": "aff388d67be535ecd1103849ce6a456480bdde59d261289b54967ac781abd614",
+  "E05_1C_anomaly": {
+    "paired_calls": 16,
+    "paired_items": 84,
+    "same_choices": 84,
+    "same_status": 84,
+    "identical_choice_maps": 16,
+    "identical_prompts": 0,
+    "identical_llm_objects": 0,
+    "alwaysverify_checks": 84,
+    "reuse_checks": 0,
+    "alternative_reuse": 8,
+    "alternative_alwaysverify": 8,
+    "alwaysverify_prompt_missing_verification": 0,
+    "identical_parsed": 16,
+    "identical_raw": 8,
+    "decoded_choice_mismatches": 0,
+    "observation_label_mismatches": 0,
+    "prompt_label_mismatches": 0,
+    "raw_parse_mismatches": 0
+  }
+}

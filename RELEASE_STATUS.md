@@ -1,12 +1,12 @@
-# Private release checklist
+# Repository and release status
 
-- Consolidated source/evidence candidate created without modifying original frozen files.
-- E06.1G and E07 final results preserve original archive bytes and normalized readable copies.
-- Earlier E11 release and earlier historical source archives preserved.
-- Historical external companion excluded from Git; obtain and independently check the original author-held archive before declaring full archival coverage.
-- Author's actual local E06 development validation output not independently available; frozen E06 fit retained.
-- No experiments/LLM calls needed for archive verification.
-- Confirm individual code and data licenses and third-party redistribution rights before public release. No license selected on the author's behalf.
-- Confirm which historical metadata and original patch data may be publicly disclosed. A private candidate is not a publication-ready artifact and automated secret-pattern scans cannot establish absence of confidential content.
-- Set author Git identity, create a private repository, push only after author review, and tag only after all intended artifacts have been checked.
-- Persistent accession/DOI and public release remain pending. Do not claim in the manuscript that these are already available.
+- The GitHub repository is publicly visible; the current publication source is maintained separately.
+- Consolidated source and evidence preserve the frozen files; E06.1G/E07 final archives retain original bytes and normalized readable copies.
+- Earlier E11 release and historical source archives are preserved.
+- The post-hoc archived-record diagnostics and derived aggregate outputs have been added without changing any original experiment or result.
+- The historical external companion is excluded from Git. Obtain and independently check the author-held archive before declaring full archival coverage; public access to that companion has not been established.
+- The author's actual local E06 development/validation output is not independently available; the frozen E06 fit is retained.
+- No experiments or LLM calls are needed for archive verification.
+- A source/data licence and third-party redistribution rights have not been confirmed. Public visibility is not permission to reuse or redistribute; the existing historical patch/evidence material requires rights and privacy review. Restrict access to any material whose public disclosure is not authorized.
+- No licence has been selected on the author's behalf. Confirm author and reviewer-access arrangements and any journal anonymization requirements before submission.
+- No persistent archival accession/DOI has been assigned. A final research release tag should follow the rights and provenance review, not precede it.
